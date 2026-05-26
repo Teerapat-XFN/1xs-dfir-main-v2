@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Kill Chain Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .kill-chain {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .phase {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phase:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .phase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .phase-1 { border-left-color: #e74c3c; }
+        .phase-2 { border-left-color: #f39c12; }
+        .phase-3 { border-left-color: #f1c40f; }
+        .phase-4 { border-left-color: #2ecc71; }
+        .phase-5 { border-left-color: #3498db; }
+        .phase-6 { border-left-color: #9b59b6; }
+        .phase-7 { border-left-color: #e67e22; }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .phase-number {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        .phase-title {
+            flex: 1;
+        }
+
+        .phase-title h3 {
+            color: #2c3e50;
+            font-size: 1.4em;
+            margin-bottom: 5px;
+        }
+
+        .phase-title .english {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+
+        .phase-content {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .image-placeholder {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: #6c757d;
+            flex-shrink: 0;
+        }
+
+        .description {
+            flex: 1;
+            color: #495057;
+            line-height: 1.6;
+        }
+
+        .description ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .description li {
+            margin-bottom: 5px;
+        }
+
+        .arrow {
+            text-align: center;
+            color: #6c757d;
+            font-size: 2em;
+            margin: 10px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+            color: #7f8c8d;
+        }
+
+        @media (max-width: 768px) {
+            .phase-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .phase-header {
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+
+        .active {
+            background: linear-gradient(45deg, #667eea10, #764ba210);
+            border-left-width: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Cyber Kill Chain</h1>
+            <p>แผนภูมิขั้นตอนการโจมตีทางไซเบอร์</p>
+        </div>
+
+        <div class="kill-chain">
+            <div class="phase phase-1" onclick="toggleActive(this)">
+                <div class="phase-header">
+                    <div class="phase-number">1</div>
+                    <div class="phase-title">
+                        <h3>การลาดตระเวน</h3>
+                        <div class="english">Reconnaissance</div>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="image-placeholder">🔍</div>
+                    <div class="description">
+                        การรวบรวมข้อมูลเกี่ยวกับเป้าหมาย
+                        <ul>
+                            <li>การสแกนเครือข่าย</li>
+                            <li>การรวบรวมข้อมูลจาก Social Media</li>
+                            <li>การวิเคราะห์โครงสร้างองค์กร</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <div class="phase phase-2" onclick="toggleActive(this)">
+                <div class="phase-header">
+                    <div class="phase-number">2</div>
+                    <div class="phase-title">
+                        <h3>การสร้างอาวุธ</h3>
+                        <div class="english">Weaponization</div>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="image-placeholder">⚔️</div>
+                    <div class="description">
+                        การสร้างและเตรียม Malware หรือ Exploit
+                        <ul>
+                            <li>การสร้าง Malicious Code</li>
+                            <li>การรวม Exploit กับ Payload</li>
+                            <li>การซ่อน Malware</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <div class="phase phase-3" onclick="toggleActive(this)">
+                <div class="phase-header">
+                    <div class="phase-number">3</div>
+                    <div class="phase-title">
+                        <h3>การส่งมอบ</h3>
+                        <div class="english">Delivery</div>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="image-placeholder">📧</div>
+                    <div class="description">
+                        การส่ง Malware ไปยังเป้าหมาย
+                        <ul>
+                            <li>Email Phishing</li>
+                            <li>Malicious Websites</li>
+                            <li>USB/Physical Media</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <div class="phase phase-4" onclick="toggleActive(this)">
+                <div class="phase-header">
+                    <div class="phase-number">4</div>
+                    <div class="phase-title">
+                        <h3>การแสวงหาประโยชน์</h3>
+                        <div class="english">Exploitation</div>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="image-placeholder">💥</div>
+                    <div class="description">
+                        การใช้ช่องโหว่เพื่อเข้าควบคุมระบบ
+                        <ul>
+                            <li>การใช้ Zero-day Exploits</li>
+                            <li>การโจมตี Software Vulnerabilities</li>
+                            <li>Privilege Escalation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <div class="phase phase-5" onclick="toggleActive(this)">
+                <div class="phase-header">
+                    <div class="phase-number">5</div>
+                    <div class="phase-title">
+                        <h3>การติดตั้ง</h3>
+                        <div class="english">Installation</div>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="image-placeholder">⚙️</div>
+                    <div class="description">
+                        การติดตั้ง Backdoor และ Persistence
+                        <ul>
+                            <li>การสร้าง Backdoor</li>
+                            <li>Registry Modification</li>
+                            <li>Service Installation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <div class="phase phase-6" onclick="toggleActive(this)">
+                <div class="phase-header">
+                    <div class="phase-number">6</div>
+                    <div class="phase-title">
+                        <h3>การควบคุม</h3>
+                        <div class="english">Command & Control</div>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="image-placeholder">📡</div>
+                    <div class="description">
+                        การสร้างช่องทางสื่อสารกับระบบที่ถูกควบคุม
+                        <ul>
+                            <li>C2 Server Communication</li>
+                            <li>Remote Access</li>
+                            <li>Command Execution</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <div class="phase phase-7" onclick="toggleActive(this)">
+                <div class="phase-header">
+                    <div class="phase-number">7</div>
+                    <div class="phase-title">
+                        <h3>การดำเนินการตามวัตถุประสงค์</h3>
+                        <div class="english">Actions on Objectives</div>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="image-placeholder">🎯</div>
+                    <div class="description">
+                        การดำเนินการตามเป้าหมายสุดท้าย
+                        <ul>
+                            <li>Data Exfiltration</li>
+                            <li>System Destruction</li>
+                            <li>Lateral Movement</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🛡️ Cyber Kill Chain Framework - เพื่อการป้องกันและตอบสนองต่อภัยคุกคาม</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleActive(element) {
+            // Remove active class from all phases
+            document.querySelectorAll('.phase').forEach(phase => {
+                phase.classList.remove('active');
+            });
+            
+            // Add active class to clicked phase
+            element.classList.add('active');
+            
+            // Add smooth scroll to element
+            element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Add entrance animation
+        window.addEventListener('load', function() {
+            const phases = document.querySelectorAll('.phase');
+            phases.forEach((phase, index) => {
+                phase.style.opacity = '0';
+                phase.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    phase.style.transition = 'all 0.6s ease';
+                    phase.style.opacity = '1';
+                    phase.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>

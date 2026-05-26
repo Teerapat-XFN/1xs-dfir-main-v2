@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-10T00:00:00.000Z" agent="1XS-DFIR HLD" version="24.0.0">
+  <diagram id="hld-dfir-main" name="HLD - 1XS-DFIR Platform">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== TITLE ===== -->
+        <mxCell id="2" value="1XS-DFIR Platform — High Level Design Diagram" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontStyle=1;fontColor=#1a1a2e;" vertex="1" parent="1">
+          <mxGeometry x="327" y="12" width="1000" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Digital Forensics &amp; Incident Response Platform  |  Docker Network: app-network  |  Python 3.12  |  Node.js 20  |  React 18  |  PostgreSQL 17" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="327" y="50" width="1000" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ===== LAYER BAND BACKGROUNDS ===== -->
+
+        <!-- Users Layer background -->
+        <mxCell id="10" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#6c8ebf;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="155" y="78" width="1344" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="10L" value="Users" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#23445D;" vertex="1" parent="1">
+          <mxGeometry x="160" y="113" width="80" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Presentation Layer background -->
+        <mxCell id="11" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="155" y="178" width="1344" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="11L" value="Presentation&#xa;Layer" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#23445D;" vertex="1" parent="1">
+          <mxGeometry x="160" y="221" width="90" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Application Layer background -->
+        <mxCell id="12" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="155" y="298" width="1344" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="12L" value="Application&#xa;Layer" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#2D4739;" vertex="1" parent="1">
+          <mxGeometry x="160" y="368" width="90" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- AI / MCP Layer background -->
+        <mxCell id="13" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="155" y="472" width="1344" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="13L" value="AI / MCP&#xa;Layer" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#4D2600;" vertex="1" parent="1">
+          <mxGeometry x="160" y="515" width="90" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Data Layer background -->
+        <mxCell id="14" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="155" y="592" width="1344" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="14L" value="Data&#xa;Layer" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#2D1B3E;" vertex="1" parent="1">
+          <mxGeometry x="160" y="635" width="90" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- External Services background (outside Docker) -->
+        <mxCell id="15" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;opacity=50;" vertex="1" parent="1">
+          <mxGeometry x="155" y="720" width="1344" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="15L" value="External&#xa;Services" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="160" y="808" width="90" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ===== DOCKER NETWORK BOUNDARY ===== -->
+        <mxCell id="16" value="Docker Network (app-network)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1a73e8;strokeWidth=3;dashed=1;dashPattern=10 6;verticalAlign=top;fontSize=11;fontStyle=1;fontColor=#1a73e8;" vertex="1" parent="1">
+          <mxGeometry x="155" y="78" width="1344" height="626" as="geometry" />
+        </mxCell>
+
+        <!-- ===== SERVICE BOXES ===== -->
+
+        <!-- User -->
+        <mxCell id="30" value="Security Analyst / Incident Responder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6c8ebf;strokeColor=#23445D;fontColor=#ffffff;fontSize=14;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="527" y="88" width="600" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend -->
+        <mxCell id="31" value="Frontend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6c8ebf;strokeColor=#23445D;fontColor=#ffffff;fontSize=15;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="427" y="187" width="800" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="31a" value="React 18 + Vite + Nginx" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="427" y="218" width="800" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="31b" value="Port 8900  |  i18n Thai/English  |  22 React Components" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontColor=#d0e8ff;" vertex="1" parent="1">
+          <mxGeometry x="427" y="240" width="800" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Velociraptor API -->
+        <mxCell id="32" value="Velociraptor API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#82b366;strokeColor=#2D4739;fontColor=#ffffff;fontSize=15;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="272" y="308" width="620" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="32a" value="FastAPI + Python 3.12" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="272" y="342" width="620" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="32b" value="Port 9001" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#d0f0d0;" vertex="1" parent="1">
+          <mxGeometry x="272" y="364" width="620" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="32c" value="Triage Analysis  |  Case Management  |  Memory Collection  |  File Operations  |  Artifact Management  |  Notebooks  |  Malware Analysis  |  AI Agent" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontColor=#c8e6c9;" vertex="1" parent="1">
+          <mxGeometry x="272" y="386" width="620" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="32d" value="Uvicorn 0.34.2  |  SQLAlchemy 2.0 Async  |  anthropic 0.52.0  |  boto3  |  PyJWT 2.8.0  |  httpx-sse 0.4.0" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontColor=#a5d6a7;" vertex="1" parent="1">
+          <mxGeometry x="272" y="418" width="620" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Volatility API -->
+        <mxCell id="33" value="Volatility API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#82b366;strokeColor=#2D4739;fontColor=#ffffff;fontSize=15;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="922" y="308" width="530" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="33a" value="FastAPI + Python 3.12" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="922" y="342" width="530" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="33b" value="Port 8100" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#d0f0d0;" vertex="1" parent="1">
+          <mxGeometry x="922" y="364" width="530" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="33c" value="Memory Forensics Analysis&#xa;POST /analyze-memory/" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontColor=#c8e6c9;" vertex="1" parent="1">
+          <mxGeometry x="922" y="386" width="530" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="33d" value="ThreadPoolExecutor  |  Volatility Plugins  |  Local file uploads volume" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontColor=#a5d6a7;" vertex="1" parent="1">
+          <mxGeometry x="922" y="422" width="530" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Supergateway + MCP Bridge -->
+        <mxCell id="34" value="Supergateway + MCP Bridge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d79b00;strokeColor=#4D2600;fontColor=#ffffff;fontSize=15;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="427" y="482" width="800" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="34a" value="Node.js 20 (Supergateway v3.3.0)  +  Python FastMCP (mcp_velociraptor_bridge.py)" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="427" y="515" width="800" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="34b" value="Port 8800  |  HTTP/SSE-to-stdio bridge  |  MCP Tools: get_clients, client_info, realtime_collection, get_flow_results  |  Concurrency: 5" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontColor=#ffe0b2;" vertex="1" parent="1">
+          <mxGeometry x="427" y="538" width="800" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- PostgreSQL -->
+        <mxCell id="35" value="PostgreSQL 17 Alpine" style="shape=mxgraph.flowchart.database;whiteSpace=wrap;html=1;fillColor=#9673a6;strokeColor=#2D1B3E;fontColor=#ffffff;fontSize=15;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="527" y="602" width="600" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="35a" value="DB: onexsec_dfir  |  Port 5432  |  Volume: pgdata" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="527" y="638" width="600" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="35b" value="Tables: TriageAnalysis  |  TriageToolResult  |  TriageTimelineEvent  |  asyncpg pool size 5+5" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontColor=#e1d5e7;" vertex="1" parent="1">
+          <mxGeometry x="527" y="660" width="600" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ===== EXTERNAL SERVICE BOXES ===== -->
+
+        <!-- Velociraptor Server -->
+        <mxCell id="40" value="Velociraptor Server" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="175" y="730" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="40a" value="EDR Agent Management&#xa;Artifact Collection" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="175" y="764" width="230" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="40b" value="gRPC / mutual TLS  Port 8001" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontColor=#555;" vertex="1" parent="1">
+          <mxGeometry x="175" y="800" width="230" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Anthropic Claude API -->
+        <mxCell id="41" value="Anthropic Claude API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="425" y="730" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="41a" value="AI Analysis Engine&#xa;HTTPS  SDK 0.52.0" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="425" y="762" width="220" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- OpenRouter API -->
+        <mxCell id="42" value="OpenRouter API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="665" y="730" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="42a" value="Multi-LLM Routing&#xa;HTTPS" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="665" y="762" width="220" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- VirusTotal -->
+        <mxCell id="43" value="VirusTotal API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="905" y="730" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="43a" value="File Hash Lookup&#xa;HTTPS" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="905" y="762" width="220" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- MalwareBazaar -->
+        <mxCell id="44" value="MalwareBazaar API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="730" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="44a" value="Malware Sample Download&#xa;HTTPS" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="762" width="220" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- AWS S3 -->
+        <mxCell id="45" value="AWS S3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666;fontSize=12;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="425" y="838" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="45a" value="Evidence Storage&#xa;boto3 / S3 API" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="425" y="866" width="220" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- OneXSec AAA -->
+        <mxCell id="46" value="OneXSec AAA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="665" y="838" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="46a" value="JWT Authentication&#xa;HTTPS" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="665" y="866" width="220" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Velociraptor GUI -->
+        <mxCell id="47" value="Velociraptor GUI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666;fontSize=12;fontStyle=1;arcSize=10;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="175" y="852" width="230" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="47a" value="Web UI  HTTPS Port 443" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="175" y="878" width="230" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ===== CONNECTION ARROWS ===== -->
+
+        <!-- User to Frontend -->
+        <mxCell id="100" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;fontStyle=1;strokeColor=#23445D;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="30" target="31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend to Velociraptor API -->
+        <mxCell id="101" value="REST / HTTP Port 9001" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;fontStyle=1;strokeColor=#82b366;strokeWidth=2;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="31" target="32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend to Volatility API -->
+        <mxCell id="102" value="REST / HTTP Port 8100" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;strokeColor=#82b366;strokeWidth=2;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="31" target="33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Velociraptor API to Supergateway MCP -->
+        <mxCell id="103" value="SSE / MCP Port 8800" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;fontStyle=1;strokeColor=#d79b00;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="32" target="34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Velociraptor API to PostgreSQL -->
+        <mxCell id="104" value="asyncpg / SQL Port 5432" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;fontStyle=1;strokeColor=#9673a6;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="32" target="35">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="582" y="558" />
+              <mxPoint x="582" y="602" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Velociraptor API to External: Claude + OpenRouter -->
+        <mxCell id="105" value="HTTPS  Claude / OpenRouter" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;strokeColor=#6c8ebf;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="32" target="41">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="582" y="590" />
+              <mxPoint x="582" y="700" />
+              <mxPoint x="535" y="700" />
+              <mxPoint x="535" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Velociraptor API to VirusTotal + MalwareBazaar -->
+        <mxCell id="106" value="HTTPS  VirusTotal / MalwareBazaar" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;strokeColor=#d79b00;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="32" target="43">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="892" y="381" />
+              <mxPoint x="892" y="775" />
+              <mxPoint x="905" y="775" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Velociraptor API to AWS S3 -->
+        <mxCell id="107" value="S3 API  boto3" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;strokeColor=#666;strokeWidth=1;dashed=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="32" target="45">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="580" />
+              <mxPoint x="340" y="710" />
+              <mxPoint x="535" y="710" />
+              <mxPoint x="535" y="838" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Velociraptor API to OneXSec AAA -->
+        <mxCell id="108" value="JWT / HTTPS" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;strokeColor=#b85450;strokeWidth=1;dashed=1;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="32" target="46">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="355" y="590" />
+              <mxPoint x="355" y="720" />
+              <mxPoint x="775" y="720" />
+              <mxPoint x="775" y="838" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Supergateway to Velociraptor Server -->
+        <mxCell id="109" value="gRPC / mutual TLS Port 8001" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;fontStyle=1;strokeColor=#82b366;strokeWidth=2;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="34" target="40">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="547" y="710" />
+              <mxPoint x="290" y="710" />
+              <mxPoint x="290" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- OpenRouter arrow (right side of Claude) -->
+        <mxCell id="110" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;strokeColor=#6c8ebf;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="32" target="42">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="582" y="590" />
+              <mxPoint x="582" y="700" />
+              <mxPoint x="775" y="700" />
+              <mxPoint x="775" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- MalwareBazaar arrow -->
+        <mxCell id="111" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;strokeColor=#d79b00;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="32" target="44">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="892" y="381" />
+              <mxPoint x="892" y="775" />
+              <mxPoint x="1255" y="775" />
+              <mxPoint x="1255" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ===== LEGEND ===== -->
+        <mxCell id="200" value="Legend" style="text;html=1;fontStyle=1;fontSize=11;fontColor=#333;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="78" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="201" value="REST / HTTP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="102" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="202" value="gRPC / TLS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="132" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="203" value="SSE / MCP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="162" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="204" value="asyncpg / SQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="192" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="205" value="HTTPS (external)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="222" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="206" value="JWT Auth" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="252" width="120" height="24" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

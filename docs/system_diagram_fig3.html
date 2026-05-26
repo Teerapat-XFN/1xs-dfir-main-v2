@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1XS DFIR Platform - Subsystem Diagram (Figure 3)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #fff;
+    color: #333;
+    padding: 40px 50px;
+  }
+  h2.section-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1a7a8a;
+    margin-bottom: 30px;
+  }
+  .diagram {
+    position: relative;
+    width: 1200px;
+    height: 650px;
+    margin: 0 auto;
+  }
+  .caption {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 24px;
+  }
+
+  /* ---- Boxes ---- */
+  .box {
+    position: absolute;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    z-index: 4;
+  }
+
+  /* ---- Groups ---- */
+  .group-outer {
+    position: absolute;
+    border: 2px solid #cfd8dc;
+    border-radius: 12px;
+    background: #fafafa;
+    z-index: 1;
+  }
+
+  /* ---- SVG layer ---- */
+  .svg-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* ---- API cloud badge ---- */
+  .api-badge {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .api-badge svg { width: 44px; height: 34px; }
+  .api-badge span {
+    font-size: 9px;
+    font-weight: 700;
+    color: #37474f;
+    margin-top: -2px;
+  }
+
+  /* ---- User icon ---- */
+  .user {
+    position: absolute;
+    text-align: center;
+    z-index: 5;
+  }
+  .user svg { width: 44px; height: 44px; }
+  .user .lbl {
+    font-size: 11px;
+    color: #555;
+    font-weight: 500;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* ---- Colored labels ---- */
+  .flow-label {
+    position: absolute;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 6;
+  }
+  .fl-red { color: #c62828; }
+  .fl-blue { color: #1565c0; }
+  .fl-orange { color: #e65100; }
+  .fl-green { color: #2e7d32; }
+</style>
+</head>
+<body>
+
+<h2 class="section-title">2.2.5 Subsystem Architecture - 1XS DFIR Platform</h2>
+
+<div class="diagram">
+
+  <!-- ==================== SVG ARROWS ==================== -->
+  <svg class="svg-layer" viewBox="0 0 1200 650">
+    <defs>
+      <marker id="a-gray" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#78909c"/>
+      </marker>
+      <marker id="a-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#c62828"/>
+      </marker>
+      <marker id="a-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#1565c0"/>
+      </marker>
+      <marker id="a-orange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#e65100"/>
+      </marker>
+      <marker id="a-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#2e7d32"/>
+      </marker>
+    </defs>
+
+    <!-- === Notification dashed box (orange) around bottom-left === -->
+    <rect x="30" y="485" width="420" height="130" rx="10" fill="none" stroke="#e65100" stroke-width="1.5" stroke-dasharray="8,5"/>
+
+    <!-- -------- USER ARROWS (left side) -------- -->
+
+    <!-- SOC Analyst (top-left) → DFIR Portal : Deep Scan Data (red dashed) -->
+    <path d="M 200 105 L 350 105 L 350 170" stroke="#c62828" stroke-width="1.8" fill="none" stroke-dasharray="6,4" marker-end="url(#a-red)"/>
+
+    <!-- DFIR Investigator (top-center) → DFIR Portal (blue dashed) -->
+    <line x1="370" y1="95" x2="370" y2="170" stroke="#1565c0" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#a-blue)"/>
+
+    <!-- Incident Responder → DFIR Portal : Score/Report (blue) -->
+    <path d="M 175 290 L 320 290" stroke="#1565c0" stroke-width="1.8" fill="none" marker-end="url(#a-blue)"/>
+    <!-- DFIR Portal → Incident Responder : back arrow -->
+    <path d="M 320 305 L 175 305" stroke="#78909c" stroke-width="1.5" fill="none" marker-end="url(#a-gray)"/>
+
+    <!-- Endpoint Admin → DFIR Portal : Exchange Data (red) -->
+    <path d="M 175 400 L 320 355" stroke="#c62828" stroke-width="1.8" fill="none" stroke-dasharray="6,4" marker-end="url(#a-red)"/>
+
+    <!-- Alert to bottom users (orange) -->
+    <path d="M 140 440 L 140 510" stroke="#e65100" stroke-width="1.8" fill="none" stroke-dasharray="6,4" marker-end="url(#a-orange)"/>
+    <path d="M 80 460 L 80 530" stroke="#e65100" stroke-width="1.8" fill="none" stroke-dasharray="6,4" marker-end="url(#a-orange)"/>
+
+    <!-- -------- PORTAL → API → SUBSYSTEMS -------- -->
+
+    <!-- Portal right edge → API badge → Triage Analysis -->
+    <line x1="490" y1="220" x2="560" y2="220" stroke="#78909c" stroke-width="2" marker-end="url(#a-gray)"/>
+    <line x1="600" y1="220" x2="640" y2="220" stroke="#78909c" stroke-width="2" marker-end="url(#a-gray)"/>
+    <!-- back -->
+    <line x1="640" y1="232" x2="600" y2="232" stroke="#78909c" stroke-width="1.5" marker-end="url(#a-gray)"/>
+
+    <!-- Portal → API → Case Management -->
+    <line x1="490" y1="320" x2="560" y2="320" stroke="#78909c" stroke-width="2" marker-end="url(#a-gray)"/>
+    <line x1="600" y1="320" x2="640" y2="320" stroke="#78909c" stroke-width="2" marker-end="url(#a-gray)"/>
+    <line x1="640" y1="332" x2="600" y2="332" stroke="#78909c" stroke-width="1.5" marker-end="url(#a-gray)"/>
+
+    <!-- Portal → API → Endpoint Monitoring -->
+    <line x1="490" y1="420" x2="560" y2="420" stroke="#78909c" stroke-width="2" marker-end="url(#a-gray)"/>
+    <line x1="600" y1="420" x2="640" y2="420" stroke="#78909c" stroke-width="2" marker-end="url(#a-gray)"/>
+    <line x1="640" y1="432" x2="600" y2="432" stroke="#78909c" stroke-width="1.5" marker-end="url(#a-gray)"/>
+
+    <!-- Case Management → Endpoint Monitoring (vertical) -->
+    <line x1="780" y1="355" x2="780" y2="395" stroke="#78909c" stroke-width="1.8" marker-end="url(#a-gray)"/>
+
+    <!-- Subsystems → Knowledge Base -->
+    <line x1="900" y1="220" x2="1000" y2="280" stroke="#78909c" stroke-width="2" marker-end="url(#a-gray)"/>
+    <line x1="900" y1="320" x2="1000" y2="320" stroke="#78909c" stroke-width="2" marker-end="url(#a-gray)"/>
+    <line x1="1000" y1="330" x2="900" y2="330" stroke="#78909c" stroke-width="1.5" marker-end="url(#a-gray)"/>
+    <line x1="900" y1="420" x2="1000" y2="370" stroke="#78909c" stroke-width="2" marker-end="url(#a-gray)"/>
+
+    <!-- -------- TOP: Velociraptor Server -------- -->
+    <!-- Deep Scan Data → Velociraptor Server (red dashed) -->
+    <path d="M 420 55 L 620 55" stroke="#c62828" stroke-width="1.8" fill="none" stroke-dasharray="6,4" marker-end="url(#a-red)"/>
+
+    <!-- Exchange Data: Portal → Velociraptor Server (blue dashed) -->
+    <path d="M 440 170 L 440 90 L 620 90" stroke="#1565c0" stroke-width="1.5" fill="none" stroke-dasharray="6,4" marker-end="url(#a-blue)"/>
+
+  </svg>
+
+  <!-- ==================== TOP: VELOCIRAPTOR SERVER ==================== -->
+  <div class="group-outer" style="left: 610px; top: 28px; width: 280px; height: 80px; background: #fff;">
+    <div style="position:absolute; top: 14px; left: 20px; font-size: 16px; font-weight: bold; color: #263238;">
+      Velociraptor Server
+    </div>
+    <div style="position:absolute; top: 42px; left: 20px; font-size: 11px; color: #78909c;">
+      EDR Platform &middot; gRPC + VQL
+    </div>
+  </div>
+
+  <!-- Flow labels: top -->
+  <div class="flow-label fl-red" style="left: 450px; top: 35px;">Forensic Triage Data</div>
+  <div class="flow-label fl-blue" style="left: 445px; top: 78px; font-size: 11px;">Artifact Exchange</div>
+
+  <!-- ==================== USERS (left side) ==================== -->
+
+  <!-- SOC Analyst (top-left) -->
+  <div class="user" style="left: 135px; top: 60px;">
+    <svg viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="18" r="10" stroke="#546e7a" stroke-width="3" fill="none"/>
+      <path d="M12 54 C12 38 52 38 52 54" stroke="#546e7a" stroke-width="3" fill="none"/>
+    </svg>
+    <div class="lbl">SOC Analyst</div>
+  </div>
+
+  <!-- DFIR Investigator (top-center) -->
+  <div class="user" style="left: 345px; top: 30px;">
+    <svg viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="18" r="10" stroke="#546e7a" stroke-width="3" fill="none"/>
+      <path d="M12 54 C12 38 52 38 52 54" stroke="#546e7a" stroke-width="3" fill="none"/>
+      <circle cx="50" cy="18" r="6" stroke="#546e7a" stroke-width="2" fill="none" opacity="0.4"/>
+      <path d="M38 48 C38 38 62 38 62 48" stroke="#546e7a" stroke-width="2" fill="none" opacity="0.4"/>
+    </svg>
+    <div class="lbl">DFIR Investigator</div>
+  </div>
+
+  <!-- Incident Responder (middle-left) -->
+  <div class="user" style="left: 55px; top: 240px;">
+    <!-- Monitor icon with user -->
+    <svg viewBox="0 0 64 64" fill="none">
+      <rect x="8" y="6" width="40" height="30" rx="3" stroke="#1565c0" stroke-width="2.5" fill="#e3f2fd"/>
+      <rect x="20" y="36" width="16" height="4" stroke="#1565c0" stroke-width="2" fill="none"/>
+      <line x1="14" y1="40" x2="42" y2="40" stroke="#1565c0" stroke-width="2.5"/>
+      <!-- small chart bars inside -->
+      <rect x="14" y="24" width="5" height="8" fill="#1565c0" rx="1"/>
+      <rect x="21" y="18" width="5" height="14" fill="#0097a7" rx="1"/>
+      <rect x="28" y="21" width="5" height="11" fill="#1565c0" rx="1"/>
+      <rect x="35" y="14" width="5" height="18" fill="#0097a7" rx="1"/>
+      <!-- notification badge -->
+      <circle cx="52" cy="12" r="8" fill="#c62828"/>
+      <text x="52" y="16" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">!</text>
+    </svg>
+    <div class="lbl">Incident Responder</div>
+  </div>
+
+  <!-- Flow labels next to users -->
+  <div class="flow-label fl-red" style="left: 195px; top: 130px; font-size: 11px;">Forensic Data</div>
+  <div class="flow-label fl-blue" style="left: 185px; top: 275px; font-size: 11px;">Analysis Report</div>
+  <div class="flow-label fl-red" style="left: 185px; top: 375px; font-size: 11px;">Artifact Data</div>
+
+  <!-- Endpoint Admin (lower-left) -->
+  <div class="user" style="left: 100px; top: 370px;">
+    <svg viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="18" r="10" stroke="#546e7a" stroke-width="3" fill="none"/>
+      <path d="M12 54 C12 38 52 38 52 54" stroke="#546e7a" stroke-width="3" fill="none"/>
+    </svg>
+    <div class="lbl">Endpoint Admin</div>
+  </div>
+
+  <!-- Supply chain label + icon (far left) -->
+  <div style="position: absolute; left: 8px; top: 302px; z-index: 5;">
+    <div style="font-size: 12px; font-weight: 600; color: #1565c0;">Supply<br>Chain</div>
+  </div>
+
+  <!-- Bottom users (notification targets) -->
+  <div class="user" style="left: 55px; top: 530px;">
+    <svg viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="18" r="10" stroke="#546e7a" stroke-width="3" fill="none"/>
+      <path d="M12 54 C12 38 52 38 52 54" stroke="#546e7a" stroke-width="3" fill="none"/>
+    </svg>
+    <div class="lbl">Manager</div>
+  </div>
+  <div class="user" style="left: 115px; top: 530px;">
+    <svg viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="18" r="10" stroke="#546e7a" stroke-width="3" fill="none"/>
+      <path d="M12 54 C12 38 52 38 52 54" stroke="#546e7a" stroke-width="3" fill="none"/>
+    </svg>
+    <div class="lbl">Stakeholder</div>
+  </div>
+
+  <!-- Alert icons -->
+  <div style="position:absolute; left: 62px; top: 465px; z-index:5;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#e65100">
+      <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+    </svg>
+  </div>
+  <div style="position:absolute; left: 122px; top: 442px; z-index:5;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#e65100">
+      <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+    </svg>
+  </div>
+
+  <!-- Notification label -->
+  <div class="flow-label fl-orange" style="left: 170px; top: 610px;">Notification &amp; Alerts</div>
+
+  <!-- ==================== CENTER: DFIR PORTAL (big blue box) ==================== -->
+  <div class="box" style="left: 310px; top: 170px; width: 190px; height: 310px; background: #1565c0; border-radius: 10px; flex-direction: column; padding: 20px;">
+    <div style="font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 10px;">1XS DFIR<br>Portal</div>
+    <div style="font-size: 11px; color: #bbdefb; line-height: 1.5;">
+      React Frontend<br>
+      FastAPI Backend<br>
+      MCP Bridge<br>
+      :8900 / :9001 / :8800
+    </div>
+  </div>
+
+  <!-- ==================== API BADGES ==================== -->
+
+  <!-- API badge 1: Triage Analysis -->
+  <div class="api-badge" style="left: 555px; top: 198px;">
+    <svg viewBox="0 0 60 42">
+      <path d="M48 22 C54 22 58 18 58 14 C58 8 52 4 46 4 C44 4 42 5 41 6 C38 2 34 0 28 0 C20 0 14 5 12 10 C6 10 2 14 2 20 C2 26 6 30 12 30 L48 30 C54 30 58 26 58 22" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+      <text x="30" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#37474f">MCP</text>
+    </svg>
+  </div>
+
+  <!-- API badge 2: Case Management -->
+  <div class="api-badge" style="left: 555px; top: 298px;">
+    <svg viewBox="0 0 60 42">
+      <path d="M48 22 C54 22 58 18 58 14 C58 8 52 4 46 4 C44 4 42 5 41 6 C38 2 34 0 28 0 C20 0 14 5 12 10 C6 10 2 14 2 20 C2 26 6 30 12 30 L48 30 C54 30 58 26 58 22" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+      <text x="30" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#37474f">API</text>
+    </svg>
+  </div>
+
+  <!-- API badge 3: Endpoint Monitoring -->
+  <div class="api-badge" style="left: 555px; top: 398px;">
+    <svg viewBox="0 0 60 42">
+      <path d="M48 22 C54 22 58 18 58 14 C58 8 52 4 46 4 C44 4 42 5 41 6 C38 2 34 0 28 0 C20 0 14 5 12 10 C6 10 2 14 2 20 C2 26 6 30 12 30 L48 30 C54 30 58 26 58 22" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+      <text x="30" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#37474f">API</text>
+    </svg>
+  </div>
+
+  <!-- ==================== RIGHT: SUBSYSTEM BOXES (blue) ==================== -->
+
+  <!-- Triage & AI Analysis -->
+  <div class="box" style="left: 640px; top: 195px; width: 260px; height: 55px; background: #1565c0; font-size: 14px;">
+    <div>
+      Triage &amp; AI Analysis<br>
+      <span style="font-size: 10px; color: #bbdefb; font-weight: 400;">OpenRouter / Claude &middot; Scoring</span>
+    </div>
+  </div>
+
+  <!-- Case &amp; Investigation Management -->
+  <div class="box" style="left: 640px; top: 295px; width: 260px; height: 55px; background: #1565c0; font-size: 14px;">
+    <div>
+      Case &amp; Investigation<br>
+      <span style="font-size: 10px; color: #bbdefb; font-weight: 400;">Timeline &middot; Notes &middot; Workflow</span>
+    </div>
+  </div>
+
+  <!-- Endpoint Monitoring (Continuous) -->
+  <div class="box" style="left: 640px; top: 395px; width: 260px; height: 55px; background: #1565c0; font-size: 14px;">
+    <div>
+      Endpoint Monitoring<br>
+      <span style="font-size: 10px; color: #bbdefb; font-weight: 400;">Velociraptor Agent &middot; Real-time</span>
+    </div>
+  </div>
+
+  <!-- ==================== FAR RIGHT: KNOWLEDGE BASE ==================== -->
+  <div style="position: absolute; right: 30px; top: 190px; width: 170px; height: 290px; z-index: 3;">
+    <!-- Green background box -->
+    <div style="position: absolute; top: 0; left: 0; width: 170px; height: 290px; background: linear-gradient(180deg, #2e7d32 0%, #388e3c 100%); border-radius: 10px; z-index: 1;"></div>
+
+    <!-- Title -->
+    <div style="position: relative; z-index: 2; text-align: center; padding-top: 18px;">
+      <div style="font-size: 18px; font-weight: 700; color: #fff;">Forensic</div>
+      <div style="font-size: 18px; font-weight: 700; color: #fff;">Knowledge</div>
+      <div style="font-size: 18px; font-weight: 700; color: #fff;">Base</div>
+    </div>
+
+    <!-- Database icon -->
+    <div style="position: relative; z-index: 2; display: flex; justify-content: center; margin-top: 20px;">
+      <svg width="70" height="100" viewBox="0 0 70 110">
+        <ellipse cx="35" cy="16" rx="28" ry="12" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.5"/>
+        <rect x="7" y="16" width="56" height="70" fill="#b3e5fc" stroke="none"/>
+        <ellipse cx="35" cy="86" rx="28" ry="12" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.5"/>
+        <line x1="7" y1="16" x2="7" y2="86" stroke="#0288d1" stroke-width="1.5"/>
+        <line x1="63" y1="16" x2="63" y2="86" stroke="#0288d1" stroke-width="1.5"/>
+        <ellipse cx="35" cy="34" rx="28" ry="10" fill="none" stroke="#0288d1" stroke-width="1" opacity="0.5"/>
+        <ellipse cx="35" cy="52" rx="28" ry="10" fill="none" stroke="#0288d1" stroke-width="1" opacity="0.5"/>
+        <ellipse cx="35" cy="70" rx="28" ry="10" fill="none" stroke="#0288d1" stroke-width="1" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- Sub labels -->
+    <div style="position: relative; z-index: 2; text-align: center; margin-top: 4px;">
+      <div style="font-size: 10px; color: #c8e6c9; line-height: 1.5;">
+        PostgreSQL<br>
+        YARA Rules<br>
+        AI Insights
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="caption">รูปที่ 3 แสดงระบบต่าง ๆ ที่เป็นส่วนประกอบของ 1XS DFIR Platform</p>
+
+</body>
+</html>

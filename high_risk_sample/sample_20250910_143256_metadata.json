@@ -1,0 +1,14 @@
+{
+  "downloaded_at": "2025-09-10T14:32:56.154853",
+  "original_sha256": "9c9e6c54eb9686f0c1264a96c6b567eeca1b9f9d641cdb746b522ba5b02c5f61",
+  "filename": "sample_20250910_143256.zip",
+  "file_size": 8709,
+  "process_info": {
+    "name": "sysinfo.exe",
+    "pid": 1900
+  },
+  "malwarebazaar_info": {
+    "content_type": "application/json",
+    "api_response_size": 8709
+  }
+}

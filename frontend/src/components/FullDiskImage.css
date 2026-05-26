@@ -1,0 +1,688 @@
+/* FullDiskImage.css
+   Inherits base layout/card/button styles from DiskCollection.css (shared global selectors).
+   Only component-specific styles below. */
+
+/* ── Enumerate Full-Width Button ─────────────────────────────────────────── */
+.full-disk-image-container .btn-enumerate-full {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px dashed #94a3b8;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.full-disk-image-container .btn-enumerate-full:hover:not(:disabled) {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.full-disk-image-container .btn-enumerate-full:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Check Space Button ──────────────────────────────────────────────────── */
+.full-disk-image-container .btn-check-space {
+  width: 100%;
+  padding: 10px 16px;
+  background-color: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.full-disk-image-container .btn-check-space:hover:not(:disabled) {
+  background-color: #4f46e5;
+}
+
+.full-disk-image-container .btn-check-space:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* ── Path Input ──────────────────────────────────────────────────────────── */
+.full-disk-image-container .path-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: 'Courier New', monospace;
+  color: #1f2937;
+  background-color: #fff;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.full-disk-image-container .path-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  outline: none;
+}
+
+/* ── Space Check Result ──────────────────────────────────────────────────── */
+.full-disk-image-container .space-check-result {
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid;
+}
+
+.full-disk-image-container .space-check-result.sufficient {
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.full-disk-image-container .space-check-result.insufficient {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.full-disk-image-container .space-check-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.full-disk-image-container .space-check-result.sufficient .space-check-header {
+  color: #065f46;
+}
+
+.full-disk-image-container .space-check-result.insufficient .space-check-header {
+  color: #991b1b;
+}
+
+.full-disk-image-container .space-check-details {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.full-disk-image-container .space-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.full-disk-image-container .space-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.full-disk-image-container .space-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* Space Bar */
+.full-disk-image-container .space-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.full-disk-image-container .space-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.full-disk-image-container .space-bar-fill.fill-green {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.full-disk-image-container .space-bar-fill.fill-red {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+/* ── Imaging Progress ────────────────────────────────────────────────────── */
+.full-disk-image-container .imaging-progress {
+  margin-top: 15px;
+  padding: 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+}
+
+.full-disk-image-container .progress-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #1e40af;
+  margin-bottom: 8px;
+}
+
+.full-disk-image-container .progress-detail {
+  font-size: 0.85rem;
+  color: #3b82f6;
+  padding-left: 24px;
+  margin-top: 4px;
+}
+
+/* ── Path Cell ───────────────────────────────────────────────────────────── */
+.full-disk-image-container .path-cell {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.full-disk-image-container .flow-id {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  color: #6366f1;
+}
+
+/* ── Phase Steps ─────────────────────────────────────────────────────────── */
+.full-disk-image-container .phase-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+  padding: 0 8px;
+}
+
+.full-disk-image-container .phase-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  transition: all 0.3s ease;
+}
+
+.full-disk-image-container .phase-step.active {
+  background: #dbeafe;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.full-disk-image-container .phase-step.done {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.full-disk-image-container .phase-icon {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.full-disk-image-container .phase-step.done .phase-icon {
+  color: #10b981;
+}
+
+.full-disk-image-container .phase-step.active .phase-icon {
+  color: #2563eb;
+}
+
+.full-disk-image-container .phase-label {
+  flex: 1;
+}
+
+.full-disk-image-container .phase-number {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.full-disk-image-container .phase-step.active .phase-number {
+  color: #3b82f6;
+}
+
+.full-disk-image-container .phase-step.done .phase-number {
+  color: #10b981;
+}
+
+/* ── Tool Badge ──────────────────────────────────────────────────────────── */
+.full-disk-image-container .tool-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: #e0e7ff;
+  color: #3730a3;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.3px;
+}
+
+/* ── Hash Display ────────────────────────────────────────────────────────── */
+.full-disk-image-container .hash-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.full-disk-image-container .hash-display code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+  background: #1e293b;
+  color: #34d399;
+  padding: 4px 8px;
+  border-radius: 4px;
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+.full-disk-image-container .btn-copy-hash {
+  background: none;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  color: #6b7280;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.full-disk-image-container .btn-copy-hash:hover {
+  background: #f1f5f9;
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Hash cell in history table */
+.full-disk-image-container .hash-cell {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: #6366f1;
+  cursor: default;
+}
+
+/* ── Completion Summary ──────────────────────────────────────────────────── */
+.full-disk-image-container .imaging-complete-summary {
+  margin-top: 15px;
+  padding: 16px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+}
+
+.full-disk-image-container .complete-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #065f46;
+  margin-bottom: 12px;
+}
+
+.full-disk-image-container .complete-header i {
+  color: #10b981;
+  font-size: 1.1rem;
+}
+
+.full-disk-image-container .complete-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.full-disk-image-container .complete-detail:last-child {
+  margin-bottom: 0;
+}
+
+.full-disk-image-container .complete-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.full-disk-image-container .compressed-path {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  background: #f1f5f9;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #334155;
+  word-break: break-all;
+}
+
+/* ── Spin-pulse animation ────────────────────────────────────────────────── */
+@keyframes spin-pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.full-disk-image-container .fa-spin-pulse {
+  animation: spin-pulse 1.5s ease-in-out infinite;
+}
+
+/* ── Disk Cards Grid ─────────────────────────────────────────────────────── */
+.full-disk-image-container .disk-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Physical Disk Card ──────────────────────────────────────────────────── */
+.full-disk-image-container .disk-card {
+  padding: 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.full-disk-image-container .disk-card:hover {
+  border-color: #93c5fd;
+  background: #f0f7ff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+}
+
+.full-disk-image-container .disk-card.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.full-disk-image-container .disk-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.full-disk-image-container .disk-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.full-disk-image-container .disk-card.selected .disk-card-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.full-disk-image-container .disk-card-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.full-disk-image-container .disk-device-id {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #1e293b;
+  font-family: 'Courier New', monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.full-disk-image-container .disk-model {
+  font-size: 0.78rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.full-disk-image-container .disk-card-check {
+  color: #2563eb;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.full-disk-image-container .disk-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.full-disk-image-container .disk-detail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.full-disk-image-container .disk-card.selected .disk-detail-badge {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+/* ── Volume Card ─────────────────────────────────────────────────────────── */
+.full-disk-image-container .volume-card {
+  padding: 12px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.full-disk-image-container .volume-card:hover {
+  border-color: #86efac;
+  background: #f0fdf4;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+}
+
+.full-disk-image-container .volume-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.full-disk-image-container .volume-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #10b981;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.full-disk-image-container .volume-card-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.full-disk-image-container .volume-mount {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #1e293b;
+  font-family: 'Courier New', monospace;
+}
+
+.full-disk-image-container .volume-name {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.full-disk-image-container .volume-fs-badge {
+  display: inline-flex;
+  padding: 2px 7px;
+  background: #e0e7ff;
+  color: #3730a3;
+  border-radius: 8px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+.full-disk-image-container .volume-space-info {
+  margin-top: 8px;
+}
+
+.full-disk-image-container .volume-space-text {
+  font-size: 0.8rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* ── Volume Usage Bar ────────────────────────────────────────────────────── */
+.full-disk-image-container .volume-usage-bar {
+  width: 100%;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.full-disk-image-container .volume-usage-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.full-disk-image-container .volume-usage-fill.healthy {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.full-disk-image-container .volume-usage-fill.warning {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.full-disk-image-container .volume-usage-fill.critical {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+/* ── Expandable history rows ── */
+.history-row:hover {
+  background: #f0f4ff !important;
+}
+
+.history-row.expanded {
+  background: #eef2ff !important;
+  border-bottom: none;
+}
+
+.expanded-detail-row td {
+  padding: 0 !important;
+  border-bottom: 2px solid #667eea;
+}
+
+.op-detail-panel {
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  padding: 1.25rem 1.5rem;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; }
+  to { opacity: 1; max-height: 500px; }
+}
+
+.op-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.op-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.op-detail-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.op-detail-title i {
+  margin-right: 0.5rem;
+  color: #667eea;
+}
+
+.op-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.op-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.op-detail-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.op-detail-item code {
+  font-size: 0.8rem;
+  background: rgba(0,0,0,0.05);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}

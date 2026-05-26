@@ -1,0 +1,60 @@
+# Defaults
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Project specific
+velociraptor_agent/triage_results/
+raw_analysis_data/
+*.log
+*.sqlite
+*.db
+
+# Secrets & credentials
+.env
+.env.*
+!.env.example
+api.config.yaml
+*.config.yaml
+*.pem
+certs/
+mcp_bridge/agent/.env
+
+# Import uploads (keep directory structure, ignore content)
+uploads/*
+!uploads/imports/
+uploads/imports/*
+!uploads/imports/.gitkeep
+
+# Triage / investigation data
+triage_results/
+
+# Application logs
+logs/
+
+# Database backups
+backups/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Offline Collector Uploads
+volatility_uploads/*

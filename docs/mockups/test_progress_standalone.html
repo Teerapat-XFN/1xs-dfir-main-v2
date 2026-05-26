@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forensic Triage Progress - Standalone Test</title>
+    <link rel="stylesheet" href="forensic_triage_progress.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-controls {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .test-controls h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        .test-controls button {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .test-controls button:hover {
+            background: #1976d2;
+        }
+        .test-controls button.danger {
+            background: #f44336;
+        }
+        .test-controls button.danger:hover {
+            background: #d32f2f;
+        }
+        .test-controls button.success {
+            background: #4caf50;
+        }
+        .test-controls button.success:hover {
+            background: #45a049;
+        }
+        .debug-info {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .debug-info .error {
+            color: #ef5350;
+        }
+        .debug-info .success {
+            color: #66bb6a;
+        }
+        .debug-info .info {
+            color: #42a5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-controls">
+        <h2>🧪 Forensic Triage Progress Bar - Standalone Test</h2>
+        <p style="color: #666;">Test progress bars without needing backend API</p>
+
+        <div class="test-section">
+            <h3>📊 Test 1: Basic Progress Bar</h3>
+            <button onclick="testBasicProgressBar()">Create Progress Bar</button>
+            <button onclick="testUpdate(25)">Update 25%</button>
+            <button onclick="testUpdate(50)">Update 50%</button>
+            <button onclick="testUpdate(75)">Update 75%</button>
+            <button class="success" onclick="testComplete()">Complete 100%</button>
+        </div>
+
+        <div class="test-section">
+            <h3>🔄 Test 2: Animated Progress Simulation</h3>
+            <button onclick="simulateProgressFlow()">Simulate Full Collection Flow</button>
+            <button class="danger" onclick="simulateError()">Simulate Error</button>
+        </div>
+
+        <div class="test-section">
+            <h3>📈 Test 3: Multiple Concurrent Flows</h3>
+            <button onclick="testMultipleFlows()">Create 3 Flows</button>
+            <button onclick="simulateAllProgress()">Animate All</button>
+            <button class="danger" onclick="clearAllProgress()">Clear All</button>
+        </div>
+
+        <div class="test-section">
+            <h3>🎨 Test 4: Different States</h3>
+            <button onclick="testPending()">Pending State</button>
+            <button onclick="testRunning()">Running State</button>
+            <button onclick="testPreparing()">Preparing State</button>
+            <button onclick="testReady()">Ready State</button>
+            <button onclick="testError()">Error State</button>
+        </div>
+
+        <div class="debug-info" id="debugInfo">
+            <span class="info">Debug console ready. Click buttons to test...</span><br>
+        </div>
+    </div>
+
+    <!-- Progress bars will appear here -->
+    <div id="forensic-triage-progress-container"></div>
+
+    <script src="forensic_triage_progress_frontend.js"></script>
+    <script>
+        // Debug logging with colors
+        function log(message, type = 'info') {
+            const debugInfo = document.getElementById('debugInfo');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : type === 'success' ? 'success' : 'info';
+            debugInfo.innerHTML += `<span class="${className}">[${timestamp}] ${message}</span><br>`;
+            debugInfo.scrollTop = debugInfo.scrollHeight;
+            console.log(`[${type.toUpperCase()}]`, message);
+        }
+
+        // Global test flow ID
+        let testFlowCounter = 0;
+
+        // Test 1: Basic progress bar
+        function testBasicProgressBar() {
+            testFlowCounter++;
+            const clientId = 'C.test' + testFlowCounter;
+            const flowId = 'F.test' + testFlowCounter;
+            const displayName = 'TEST-MACHINE-' + testFlowCounter;
+
+            log(`Creating progress bar for ${flowId}...`, 'info');
+
+            try {
+                createProgressUI(clientId, flowId, displayName);
+                log(`✓ Progress bar created successfully!`, 'success');
+
+                // Update with initial data
+                updateProgressUI(clientId, flowId, {
+                    status: 'RUNNING',
+                    progress_percent: 0,
+                    total_rows: 0,
+                    uploaded_bytes: 0,
+                    expected_bytes: 100 * 1024 * 1024,
+                    duration_seconds: 0
+                });
+            } catch (error) {
+                log(`✗ Error: ${error.message}`, 'error');
+            }
+        }
+
+        function testUpdate(percent) {
+            const clientId = 'C.test' + testFlowCounter;
+            const flowId = 'F.test' + testFlowCounter;
+
+            if (!document.getElementById('forensic-progress-' + flowId)) {
+                log('Please create a progress bar first!', 'error');
+                return;
+            }
+
+            log(`Updating progress to ${percent}%...`, 'info');
+
+            const progressData = {
+                status: 'RUNNING',
+                progress_percent: percent,
+                total_rows: percent * 100,
+                uploaded_bytes: percent * 1024 * 1024,
+                expected_bytes: 100 * 1024 * 1024,
+                duration_seconds: percent * 2
+            };
+
+            updateProgressUI(clientId, flowId, progressData);
+            log(`✓ Updated to ${percent}%`, 'success');
+        }
+
+        function testComplete() {
+            const clientId = 'C.test' + testFlowCounter;
+            const flowId = 'F.test' + testFlowCounter;
+
+            if (!document.getElementById('forensic-progress-' + flowId)) {
+                log('Please create a progress bar first!', 'error');
+                return;
+            }
+
+            log('Completing progress...', 'info');
+
+            const progressData = {
+                status: 'READY',
+                progress_percent: 100,
+                total_rows: 10000,
+                uploaded_bytes: 100 * 1024 * 1024,
+                expected_bytes: 100 * 1024 * 1024,
+                duration_seconds: 250,
+                download_url: 'https://example.com/download/test.zip'
+            };
+
+            updateProgressUI(clientId, flowId, progressData);
+            log('✓ Progress completed! Download button should appear', 'success');
+        }
+
+        // Test 2: Animated simulation
+        function simulateProgressFlow() {
+            log('Starting full collection simulation...', 'info');
+
+            testFlowCounter++;
+            const clientId = 'C.sim' + testFlowCounter;
+            const flowId = 'F.sim' + testFlowCounter;
+            const displayName = 'SIMULATED-' + testFlowCounter;
+
+            createProgressUI(clientId, flowId, displayName);
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+
+                    // Show preparing state
+                    setTimeout(() => {
+                        updateProgressUI(clientId, flowId, {
+                            status: 'PREPARING',
+                            progress_percent: 100,
+                            total_rows: 10000,
+                            uploaded_bytes: 223 * 1024 * 1024,
+                            expected_bytes: 223 * 1024 * 1024,
+                            duration_seconds: 300
+                        });
+
+                        // Show ready state
+                        setTimeout(() => {
+                            updateProgressUI(clientId, flowId, {
+                                status: 'READY',
+                                progress_percent: 100,
+                                total_rows: 10000,
+                                uploaded_bytes: 223 * 1024 * 1024,
+                                expected_bytes: 223 * 1024 * 1024,
+                                duration_seconds: 310,
+                                download_url: 'https://example.com/download/forensic_' + flowId + '.zip'
+                            });
+                            log(`✓ Simulation complete for ${flowId}`, 'success');
+                        }, 2000);
+                    }, 1000);
+                } else {
+                    updateProgressUI(clientId, flowId, {
+                        status: 'RUNNING',
+                        progress_percent: Math.floor(progress),
+                        total_rows: Math.floor(progress * 100),
+                        uploaded_bytes: Math.floor(progress * 2.23 * 1024 * 1024),
+                        expected_bytes: 223 * 1024 * 1024,
+                        duration_seconds: Math.floor(progress * 3)
+                    });
+                }
+            }, 500);
+        }
+
+        function simulateError() {
+            testFlowCounter++;
+            const clientId = 'C.error' + testFlowCounter;
+            const flowId = 'F.error' + testFlowCounter;
+            const displayName = 'ERROR-TEST-' + testFlowCounter;
+
+            log('Simulating error flow...', 'info');
+
+            createProgressUI(clientId, flowId, displayName);
+
+            // Run for a bit
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                if (progress >= 40) {
+                    clearInterval(interval);
+
+                    // Show error
+                    showError(clientId, flowId, 'Failed to collect artifacts: Connection timeout');
+                    log(`✓ Error state simulated for ${flowId}`, 'error');
+                } else {
+                    updateProgressUI(clientId, flowId, {
+                        status: 'RUNNING',
+                        progress_percent: progress,
+                        total_rows: progress * 50,
+                        uploaded_bytes: progress * 1024 * 1024,
+                        expected_bytes: 100 * 1024 * 1024,
+                        duration_seconds: progress * 2
+                    });
+                }
+            }, 500);
+        }
+
+        // Test 3: Multiple flows
+        function testMultipleFlows() {
+            log('Creating 3 concurrent flows...', 'info');
+
+            const flows = [
+                { name: 'DESKTOP-001', progress: 15 },
+                { name: 'LAPTOP-042', progress: 50 },
+                { name: 'SERVER-099', progress: 85 }
+            ];
+
+            flows.forEach((flow, index) => {
+                testFlowCounter++;
+                const clientId = 'C.multi' + testFlowCounter;
+                const flowId = 'F.multi' + testFlowCounter;
+
+                createProgressUI(clientId, flowId, flow.name);
+
+                updateProgressUI(clientId, flowId, {
+                    status: 'RUNNING',
+                    progress_percent: flow.progress,
+                    total_rows: flow.progress * 100,
+                    uploaded_bytes: flow.progress * 1024 * 1024,
+                    expected_bytes: 100 * 1024 * 1024,
+                    duration_seconds: flow.progress * 2
+                });
+            });
+
+            log('✓ Created 3 concurrent flows!', 'success');
+        }
+
+        function simulateAllProgress() {
+            log('Animating all flows...', 'info');
+
+            const allProgress = document.querySelectorAll('.forensic-triage-progress');
+
+            allProgress.forEach((container) => {
+                const flowId = container.id.replace('forensic-progress-', '');
+                const clientId = 'C.' + flowId.split('.')[1];
+
+                animateFlow(clientId, flowId);
+            });
+        }
+
+        function animateFlow(clientId, flowId) {
+            let currentProgress = 0;
+
+            const interval = setInterval(() => {
+                currentProgress += Math.random() * 20;
+
+                if (currentProgress >= 100) {
+                    currentProgress = 100;
+                    clearInterval(interval);
+
+                    updateProgressUI(clientId, flowId, {
+                        status: 'READY',
+                        progress_percent: 100,
+                        total_rows: 10000,
+                        uploaded_bytes: 150 * 1024 * 1024,
+                        expected_bytes: 150 * 1024 * 1024,
+                        duration_seconds: 200,
+                        download_url: 'https://example.com/download/forensic.zip'
+                    });
+                } else {
+                    updateProgressUI(clientId, flowId, {
+                        status: 'RUNNING',
+                        progress_percent: Math.floor(currentProgress),
+                        total_rows: Math.floor(currentProgress * 100),
+                        uploaded_bytes: Math.floor(currentProgress * 1.5 * 1024 * 1024),
+                        expected_bytes: 150 * 1024 * 1024,
+                        duration_seconds: Math.floor(currentProgress * 2)
+                    });
+                }
+            }, 500);
+        }
+
+        function clearAllProgress() {
+            log('Clearing all progress bars...', 'info');
+            const container = document.getElementById('forensic-triage-progress-container');
+            container.innerHTML = '';
+            testFlowCounter = 0;
+            log('✓ All progress bars cleared!', 'success');
+        }
+
+        // Test 4: Different states
+        function testPending() {
+            testFlowCounter++;
+            const clientId = 'C.pending' + testFlowCounter;
+            const flowId = 'F.pending' + testFlowCounter;
+            createProgressUI(clientId, flowId, 'PENDING-TEST');
+            updateProgressUI(clientId, flowId, {
+                status: 'PENDING',
+                progress_percent: 0,
+                total_rows: 0,
+                uploaded_bytes: 0,
+                expected_bytes: 0,
+                duration_seconds: 0
+            });
+            log('Created PENDING state', 'info');
+        }
+
+        function testRunning() {
+            testFlowCounter++;
+            const clientId = 'C.running' + testFlowCounter;
+            const flowId = 'F.running' + testFlowCounter;
+            createProgressUI(clientId, flowId, 'RUNNING-TEST');
+            updateProgressUI(clientId, flowId, {
+                status: 'RUNNING',
+                progress_percent: 45,
+                total_rows: 4500,
+                uploaded_bytes: 67 * 1024 * 1024,
+                expected_bytes: 150 * 1024 * 1024,
+                duration_seconds: 90
+            });
+            log('Created RUNNING state (45%)', 'info');
+        }
+
+        function testPreparing() {
+            testFlowCounter++;
+            const clientId = 'C.preparing' + testFlowCounter;
+            const flowId = 'F.preparing' + testFlowCounter;
+            createProgressUI(clientId, flowId, 'PREPARING-TEST');
+            updateProgressUI(clientId, flowId, {
+                status: 'PREPARING',
+                progress_percent: 100,
+                total_rows: 10000,
+                uploaded_bytes: 200 * 1024 * 1024,
+                expected_bytes: 200 * 1024 * 1024,
+                duration_seconds: 250
+            });
+            log('Created PREPARING state', 'info');
+        }
+
+        function testReady() {
+            testFlowCounter++;
+            const clientId = 'C.ready' + testFlowCounter;
+            const flowId = 'F.ready' + testFlowCounter;
+            createProgressUI(clientId, flowId, 'READY-TEST');
+            updateProgressUI(clientId, flowId, {
+                status: 'READY',
+                progress_percent: 100,
+                total_rows: 10000,
+                uploaded_bytes: 200 * 1024 * 1024,
+                expected_bytes: 200 * 1024 * 1024,
+                duration_seconds: 260,
+                download_url: 'https://example.com/download/ready_test.zip'
+            });
+            log('Created READY state with download button', 'success');
+        }
+
+        function testError() {
+            testFlowCounter++;
+            const clientId = 'C.error' + testFlowCounter;
+            const flowId = 'F.error' + testFlowCounter;
+            createProgressUI(clientId, flowId, 'ERROR-TEST');
+            showError(clientId, flowId, 'Simulated error: Connection timeout');
+            log('Created ERROR state', 'error');
+        }
+
+        // Initial info
+        window.addEventListener('DOMContentLoaded', () => {
+            log('✓ Page loaded successfully', 'success');
+            log('✓ Progress container ready', 'success');
+            log('✓ All functions loaded', 'success');
+            log('Click buttons above to test different scenarios', 'info');
+        });
+    </script>
+</body>
+</html>

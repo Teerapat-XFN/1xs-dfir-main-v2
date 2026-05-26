@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triage Analytics Dashboard - Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b0764 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #1e3a8a;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        select, button {
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        button:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1e3a8a, #3b0764);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-icon {
+            font-size: 48px;
+        }
+
+        .metric-value {
+            font-size: 40px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .metric-trend {
+            font-size: 13px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: #d1fae5;
+            color: #059669;
+            font-weight: 600;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        /* Findings Alert */
+        .findings-alert {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .findings-alert h3 {
+            color: #dc2626;
+            font-size: 22px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #fee;
+        }
+
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .finding-item {
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid;
+            transition: all 0.3s;
+        }
+
+        .finding-item.critical {
+            background: #fee;
+            border-color: #dc2626;
+        }
+
+        .finding-item.high {
+            background: #fef3e2;
+            border-color: #ea580c;
+        }
+
+        .finding-item.medium {
+            background: #fef9c3;
+            border-color: #d97706;
+        }
+
+        .finding-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .finding-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .finding-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .finding-label {
+            font-size: 13px;
+            color: #555;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .chart-card h3 {
+            margin: 0 0 25px 0;
+            color: #333;
+            font-size: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        /* Tool Usage Chart */
+        .tool-bar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .tool-name {
+            min-width: 150px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .tool-bar-container {
+            flex: 1;
+            height: 32px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tool-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1e3a8a, #3b0764);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            transition: width 1s ease;
+        }
+
+        .tool-percentage {
+            min-width: 50px;
+            text-align: right;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        /* Stats */
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .stat-row.suspicious {
+            background: #fef3e2;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #1e3a8a;
+            font-size: 16px;
+        }
+
+        /* Process List */
+        .process-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #1e3a8a;
+            margin-bottom: 12px;
+        }
+
+        .process-name {
+            font-weight: 700;
+            color: #333;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 8px;
+        }
+
+        .process-counts {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        .process-suspicious {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        /* Port Grid */
+        .port-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .port-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .port-item:hover {
+            border-color: #1e3a8a;
+        }
+
+        .port-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e3a8a;
+            font-family: 'Courier New', monospace;
+        }
+
+        .port-protocol {
+            font-size: 12px;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #1e3a8a, #3b0764);
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        td {
+            padding: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .severity-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .severity-critical {
+            background: #fee;
+            color: #dc2626;
+        }
+
+        .severity-high {
+            background: #fef3e2;
+            color: #ea580c;
+        }
+
+        .severity-medium {
+            background: #fef9c3;
+            color: #d97706;
+        }
+
+        .client-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .metric-card, .chart-card, .findings-alert {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>🔍 Triage Analytics Dashboard</h1>
+                <p>Forensic analysis insights from digital evidence collection</p>
+            </div>
+            <div class="header-controls">
+                <select>
+                    <option>Last 24 Hours</option>
+                    <option selected>Last 7 Days</option>
+                    <option>Last 30 Days</option>
+                </select>
+                <button>🔄 Refresh</button>
+            </div>
+        </div>
+
+        <!-- Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon">📊</div>
+                <div>
+                    <div class="metric-value">156</div>
+                    <div class="metric-label">Total Analyses</div>
+                    <div class="metric-trend">↗ +12 today</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">⚡</div>
+                <div>
+                    <div class="metric-value">3</div>
+                    <div class="metric-label">Active Analyses</div>
+                    <div class="metric-trend">In Progress</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">🖥️</div>
+                <div>
+                    <div class="metric-value">45</div>
+                    <div class="metric-label">Clients Analyzed</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">📦</div>
+                <div>
+                    <div class="metric-value">2,834</div>
+                    <div class="metric-label">Artifacts Collected</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suspicious Findings Alert -->
+        <div class="findings-alert">
+            <h3>🚨 Suspicious Findings Summary</h3>
+            <div class="findings-grid">
+                <div class="finding-item critical">
+                    <div class="finding-icon">⚠️</div>
+                    <div class="finding-value">18</div>
+                    <div class="finding-label">Critical Processes</div>
+                </div>
+                <div class="finding-item high">
+                    <div class="finding-icon">🌐</div>
+                    <div class="finding-value">24</div>
+                    <div class="finding-label">Suspicious Connections</div>
+                </div>
+                <div class="finding-item critical">
+                    <div class="finding-icon">🦠</div>
+                    <div class="finding-value">7</div>
+                    <div class="finding-label">Malicious Hashes</div>
+                </div>
+                <div class="finding-item medium">
+                    <div class="finding-icon">🚀</div>
+                    <div class="finding-value">15</div>
+                    <div class="finding-label">Unauthorized Startup</div>
+                </div>
+                <div class="finding-item medium">
+                    <div class="finding-icon">⏰</div>
+                    <div class="finding-value">9</div>
+                    <div class="finding-label">Hidden Tasks</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <!-- Tool Usage -->
+            <div class="chart-card">
+                <h3>🔧 Analysis Tool Usage</h3>
+                <div class="tool-bar">
+                    <div class="tool-name">Process List</div>
+                    <div class="tool-bar-container">
+                        <div class="tool-bar-fill" style="width: 93%;">145</div>
+                    </div>
+                    <div class="tool-percentage">93%</div>
+                </div>
+                <div class="tool-bar">
+                    <div class="tool-name">Network Statistics</div>
+                    <div class="tool-bar-container">
+                        <div class="tool-bar-fill" style="width: 88%;">138</div>
+                    </div>
+                    <div class="tool-percentage">88%</div>
+                </div>
+                <div class="tool-bar">
+                    <div class="tool-name">Scheduled Tasks</div>
+                    <div class="tool-bar-container">
+                        <div class="tool-bar-fill" style="width: 72%;">112</div>
+                    </div>
+                    <div class="tool-percentage">72%</div>
+                </div>
+                <div class="tool-bar">
+                    <div class="tool-name">Startup Items</div>
+                    <div class="tool-bar-container">
+                        <div class="tool-bar-fill" style="width: 63%;">98</div>
+                    </div>
+                    <div class="tool-percentage">63%</div>
+                </div>
+                <div class="tool-bar">
+                    <div class="tool-name">Prefetch</div>
+                    <div class="tool-bar-container">
+                        <div class="tool-bar-fill" style="width: 56%;">87</div>
+                    </div>
+                    <div class="tool-percentage">56%</div>
+                </div>
+            </div>
+
+            <!-- Process Analysis -->
+            <div class="chart-card">
+                <h3>⚙️ Process Analysis</h3>
+                <div class="stat-row">
+                    <span class="stat-label">Total Processes:</span>
+                    <span class="stat-value">3,452</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Unique Processes:</span>
+                    <span class="stat-value">287</span>
+                </div>
+                <div class="stat-row suspicious">
+                    <span class="stat-label">⚠️ Suspicious:</span>
+                    <span class="stat-value">42</span>
+                </div>
+                <h3 style="margin-top: 20px; font-size: 16px;">Top Processes</h3>
+                <div class="process-item">
+                    <div class="process-name">powershell.exe</div>
+                    <div class="process-counts">
+                        <span>Total: 156</span>
+                        <span class="process-suspicious">⚠️ 23 suspicious</span>
+                    </div>
+                </div>
+                <div class="process-item">
+                    <div class="process-name">cmd.exe</div>
+                    <div class="process-counts">
+                        <span>Total: 124</span>
+                        <span class="process-suspicious">⚠️ 18 suspicious</span>
+                    </div>
+                </div>
+                <div class="process-item">
+                    <div class="process-name">rundll32.exe</div>
+                    <div class="process-counts">
+                        <span>Total: 89</span>
+                        <span class="process-suspicious">⚠️ 15 suspicious</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network Analysis -->
+            <div class="chart-card">
+                <h3>🌐 Network Analysis</h3>
+                <div class="stat-row">
+                    <span class="stat-label">Total Connections:</span>
+                    <span class="stat-value">1,876</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">External Connections:</span>
+                    <span class="stat-value">342</span>
+                </div>
+                <div class="stat-row suspicious">
+                    <span class="stat-label">⚠️ Suspicious IPs:</span>
+                    <span class="stat-value">28</span>
+                </div>
+                <h3 style="margin-top: 20px; font-size: 16px;">Top Ports</h3>
+                <div class="port-grid">
+                    <div class="port-item">
+                        <div class="port-number">:443</div>
+                        <div class="port-protocol">HTTPS</div>
+                        <div>567 conn.</div>
+                    </div>
+                    <div class="port-item">
+                        <div class="port-number">:80</div>
+                        <div class="port-protocol">HTTP</div>
+                        <div>234 conn.</div>
+                    </div>
+                    <div class="port-item">
+                        <div class="port-number">:3389</div>
+                        <div class="port-protocol">RDP</div>
+                        <div>45 conn.</div>
+                    </div>
+                    <div class="port-item">
+                        <div class="port-number">:445</div>
+                        <div class="port-protocol">SMB</div>
+                        <div>123 conn.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Threat Detection -->
+            <div class="chart-card">
+                <h3>🛡️ Threat Detection Summary</h3>
+                <div class="findings-grid">
+                    <div class="finding-item critical">
+                        <div class="finding-icon">🦠</div>
+                        <div class="finding-value">7</div>
+                        <div class="finding-label">Malware Samples</div>
+                    </div>
+                    <div class="finding-item high">
+                        <div class="finding-icon">📄</div>
+                        <div class="finding-value">34</div>
+                        <div class="finding-label">Suspicious Files</div>
+                    </div>
+                    <div class="finding-item medium">
+                        <div class="finding-icon">🔒</div>
+                        <div class="finding-value">15</div>
+                        <div class="finding-label">Persistence</div>
+                    </div>
+                    <div class="finding-item medium">
+                        <div class="finding-icon">↔️</div>
+                        <div class="finding-value">3</div>
+                        <div class="finding-label">Lateral Movement</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Analyses Table -->
+        <div class="chart-card" style="margin-bottom: 30px;">
+            <h3>⏱️ Recent Triage Analyses</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Timestamp</th>
+                        <th>Tools Used</th>
+                        <th>Findings</th>
+                        <th>Severity</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="client-cell">
+                                <i class="fas fa-desktop"></i>
+                                WIN-PC-001
+                            </div>
+                        </td>
+                        <td>2025-01-07 15:30</td>
+                        <td>8 tools</td>
+                        <td>5 findings</td>
+                        <td><span class="severity-badge severity-high">HIGH</span></td>
+                        <td>12m 34s</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="client-cell">
+                                <i class="fas fa-desktop"></i>
+                                UBUNTU-SRV-002
+                            </div>
+                        </td>
+                        <td>2025-01-07 15:15</td>
+                        <td>5 tools</td>
+                        <td>2 findings</td>
+                        <td><span class="severity-badge severity-medium">MEDIUM</span></td>
+                        <td>8m 15s</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="client-cell">
+                                <i class="fas fa-desktop"></i>
+                                WIN-LAPTOP-003
+                            </div>
+                        </td>
+                        <td>2025-01-07 14:45</td>
+                        <td>12 tools</td>
+                        <td>8 findings</td>
+                        <td><span class="severity-badge severity-critical">CRITICAL</span></td>
+                        <td>18m 42s</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Animate bars on load
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.tool-bar-fill');
+            bars.forEach((bar, index) => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>

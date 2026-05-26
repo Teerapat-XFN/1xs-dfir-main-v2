@@ -1,0 +1,1337 @@
+[
+  {
+    "sha1": "0497eba0b24d0f4500faad5ae96dbebab9c64608",
+    "scan_date": "2025-09-07 09:07:53",
+    "positives": 0,
+    "total": 71,
+    "permalink": "https://www.virustotal.com/gui/file/8158dc0569972c10056f507cf9e72f4946600ce163c4c659a610480585cd4935/detection/f-8158dc0569972c10056f507cf9e72f4946600ce163c4c659a610480585cd4935-1757236073",
+    "scans": {
+      "ALYac": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "2.0.0.10"
+      },
+      "APEX": {
+        "detected": false,
+        "result": null,
+        "update": "20250904",
+        "version": "6.694"
+      },
+      "AVG": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "23.9.8494.0"
+      },
+      "Acronis": {
+        "detected": false,
+        "result": null,
+        "update": "20240328",
+        "version": "1.2.0.121"
+      },
+      "AhnLab-V3": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "3.28.0.10568"
+      },
+      "Alibaba": {
+        "detected": false,
+        "result": null,
+        "update": "20190527",
+        "version": "0.3.0.5"
+      },
+      "Antiy-AVL": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "3.0"
+      },
+      "Arcabit": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "2025.0.0.23"
+      },
+      "Avast": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "23.9.8494.0"
+      },
+      "Avira": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "8.3.3.22"
+      },
+      "Baidu": {
+        "detected": false,
+        "result": null,
+        "update": "20190318",
+        "version": "1.0.0.2"
+      },
+      "BitDefender": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "7.2"
+      },
+      "Bkav": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "2.0.0.1"
+      },
+      "CAT-QuickHeal": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "22.00"
+      },
+      "CMC": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "2.4.2022.1"
+      },
+      "CTX": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "2024.8.29.1"
+      },
+      "ClamAV": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "1.4.3.0"
+      },
+      "CrowdStrike": {
+        "detected": false,
+        "result": null,
+        "update": "20231026",
+        "version": "1.0"
+      },
+      "Cylance": {
+        "detected": false,
+        "result": null,
+        "update": "20250829",
+        "version": "3.0.0.0"
+      },
+      "Cynet": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "4.0.3.4"
+      },
+      "DeepInstinct": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "5.0.0.8"
+      },
+      "DrWeb": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "7.0.69.6040"
+      },
+      "ESET-NOD32": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "31820"
+      },
+      "Elastic": {
+        "detected": false,
+        "result": null,
+        "update": "20250902",
+        "version": "4.0.223"
+      },
+      "Emsisoft": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "2024.8.0.61147"
+      },
+      "F-Secure": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "18.10.1547.307"
+      },
+      "Fortinet": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "7.0.30.0"
+      },
+      "GData": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "GD:27.41704AVA:64.29775"
+      },
+      "Google": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "1757232088"
+      },
+      "Gridinsoft": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "1.0.224.174"
+      },
+      "Ikarus": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "6.4.16.0"
+      },
+      "Jiangmin": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "16.0.100"
+      },
+      "K7AntiVirus": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "14.4.56942"
+      },
+      "K7GW": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "14.4.56943"
+      },
+      "Kaspersky": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "22.0.1.28"
+      },
+      "Kingsoft": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "None"
+      },
+      "Lionic": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "8.16"
+      },
+      "Malwarebytes": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "3.1.0.150"
+      },
+      "MaxSecure": {
+        "detected": false,
+        "result": null,
+        "update": "20250904",
+        "version": "1.0.0.1"
+      },
+      "McAfeeD": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "1.2.0.10275"
+      },
+      "MicroWorld-eScan": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "14.0.409.0"
+      },
+      "Microsoft": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "1.1.25070.4"
+      },
+      "NANO-Antivirus": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "1.0.170.26895"
+      },
+      "Paloalto": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "0.9.0.1003"
+      },
+      "Panda": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "4.6.4.2"
+      },
+      "Rising": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "25.0.0.28"
+      },
+      "SUPERAntiSpyware": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "5.6.0.1032"
+      },
+      "Sangfor": {
+        "detected": false,
+        "result": null,
+        "update": "20250905",
+        "version": "2.22.3.0"
+      },
+      "SentinelOne": {
+        "detected": false,
+        "result": null,
+        "update": "20250827",
+        "version": "7.3.0.8"
+      },
+      "Skyhigh": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "v2021.2.0+4045"
+      },
+      "Sophos": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "3.1.2.0"
+      },
+      "Symantec": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "1.22.0.0"
+      },
+      "TACHYON": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "2025-09-07.02"
+      },
+      "Tencent": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "1.0.0.1"
+      },
+      "Trapmine": {
+        "detected": false,
+        "result": null,
+        "update": "20250819",
+        "version": "4.0.4.0"
+      },
+      "TrellixENS": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "6.0.6.653"
+      },
+      "TrendMicro": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "24.550.0.1002"
+      },
+      "TrendMicro-HouseCall": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "24.550.0.1002"
+      },
+      "VBA32": {
+        "detected": false,
+        "result": null,
+        "update": "20250905",
+        "version": "5.4.0"
+      },
+      "VIPRE": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "6.0.0.35"
+      },
+      "Varist": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "6.6.1.3"
+      },
+      "ViRobot": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "2014.3.20.0"
+      },
+      "VirIT": {
+        "detected": false,
+        "result": null,
+        "update": "20250905",
+        "version": "9.5.1034"
+      },
+      "Webroot": {
+        "detected": false,
+        "result": null,
+        "update": "20250227",
+        "version": "1.9.0.8"
+      },
+      "Xcitium": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "38021"
+      },
+      "Yandex": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "5.5.2.24"
+      },
+      "Zillya": {
+        "detected": false,
+        "result": null,
+        "update": "20250905",
+        "version": "2.0.0.5440"
+      },
+      "ZoneAlarm": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "6.19-108463379"
+      },
+      "Zoner": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "2.2.2.0"
+      },
+      "alibabacloud": {
+        "detected": false,
+        "result": null,
+        "update": "20250321",
+        "version": "2.2.0"
+      },
+      "huorong": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "97508f0:97508f0:994f5a9:994f5a9"
+      }
+    },
+    "response_code": 1,
+    "process_info": {
+      "pid": 5044,
+      "name": "procexp64 (1).exe",
+      "exe": "C:\\Users\\Administrator\\Downloads\\procexp64 (1).exe"
+    }
+  },
+  {
+    "sha1": "9a6439d014d4d8c6ebc0510768b8a6faddec20d2",
+    "scan_date": "2025-09-01 03:20:40",
+    "positives": 62,
+    "total": 72,
+    "permalink": "https://www.virustotal.com/gui/file/9c9e6c54eb9686f0c1264a96c6b567eeca1b9f9d641cdb746b522ba5b02c5f61/detection/f-9c9e6c54eb9686f0c1264a96c6b567eeca1b9f9d641cdb746b522ba5b02c5f61-1756696840",
+    "scans": {
+      "ALYac": {
+        "detected": true,
+        "result": "Dump:Generic.ShellCode.Marte.2.FE63D5A7",
+        "update": "20250831",
+        "version": "2.0.0.10"
+      },
+      "APEX": {
+        "detected": true,
+        "result": "Malicious",
+        "update": "20250831",
+        "version": "6.692"
+      },
+      "AVG": {
+        "detected": true,
+        "result": "Win64:Evo-gen [Trj]",
+        "update": "20250831",
+        "version": "23.9.8494.0"
+      },
+      "Acronis": {
+        "detected": false,
+        "result": null,
+        "update": "20240328",
+        "version": "1.2.0.121"
+      },
+      "AhnLab-V3": {
+        "detected": true,
+        "result": "Malware/Win64.RL_Backdoor.R363496",
+        "update": "20250901",
+        "version": "3.28.0.10568"
+      },
+      "Alibaba": {
+        "detected": true,
+        "result": "Backdoor:Win64/Artifact.75f93a4b",
+        "update": "20190527",
+        "version": "0.3.0.5"
+      },
+      "Antiy-AVL": {
+        "detected": true,
+        "result": "RiskWare/Win64.Artifact",
+        "update": "20250829",
+        "version": "3.0"
+      },
+      "Arcabit": {
+        "detected": true,
+        "result": "Dump:Generic.ShellCode.Marte.2.FE63D5A7",
+        "update": "20250831",
+        "version": "2025.0.0.23"
+      },
+      "Avast": {
+        "detected": true,
+        "result": "Win64:Evo-gen [Trj]",
+        "update": "20250831",
+        "version": "23.9.8494.0"
+      },
+      "Avira": {
+        "detected": true,
+        "result": "HEUR/AGEN.1345031",
+        "update": "20250901",
+        "version": "8.3.3.22"
+      },
+      "Baidu": {
+        "detected": false,
+        "result": null,
+        "update": "20190318",
+        "version": "1.0.0.2"
+      },
+      "BitDefender": {
+        "detected": true,
+        "result": "Dump:Generic.ShellCode.Marte.2.FE63D5A7",
+        "update": "20250901",
+        "version": "7.2"
+      },
+      "Bkav": {
+        "detected": true,
+        "result": "W64.AIDetectMalware",
+        "update": "20250831",
+        "version": "2.0.0.1"
+      },
+      "CAT-QuickHeal": {
+        "detected": true,
+        "result": "Trojan.Ghanarava.17566809718fc9e0",
+        "update": "20250831",
+        "version": "22.00"
+      },
+      "CMC": {
+        "detected": false,
+        "result": null,
+        "update": "20250901",
+        "version": "2.4.2022.1"
+      },
+      "CTX": {
+        "detected": true,
+        "result": "exe.trojan.cobaltstrike",
+        "update": "20250901",
+        "version": "2024.8.29.1"
+      },
+      "ClamAV": {
+        "detected": true,
+        "result": "Win.Trojan.CobaltStrike-9044898-1",
+        "update": "20250831",
+        "version": "1.4.3.0"
+      },
+      "CrowdStrike": {
+        "detected": true,
+        "result": "win/malicious_confidence_100% (W)",
+        "update": "20231026",
+        "version": "1.0"
+      },
+      "Cylance": {
+        "detected": true,
+        "result": "Unsafe",
+        "update": "20250829",
+        "version": "3.0.0.0"
+      },
+      "Cynet": {
+        "detected": true,
+        "result": "Malicious (score: 100)",
+        "update": "20250901",
+        "version": "4.0.3.4"
+      },
+      "DeepInstinct": {
+        "detected": true,
+        "result": "MALICIOUS",
+        "update": "20250831",
+        "version": "5.0.0.8"
+      },
+      "DrWeb": {
+        "detected": true,
+        "result": "BackDoor.CobaltStrike.46",
+        "update": "20250901",
+        "version": "7.0.69.6040"
+      },
+      "ESET-NOD32": {
+        "detected": true,
+        "result": "a variant of Win64/CobaltStrike.Artifact.A",
+        "update": "20250901",
+        "version": "31786"
+      },
+      "Elastic": {
+        "detected": true,
+        "result": "Windows.Trojan.CobaltStrike",
+        "update": "20250826",
+        "version": "4.0.222"
+      },
+      "Emsisoft": {
+        "detected": true,
+        "result": "Dump:Generic.ShellCode.Marte.2.FE63D5A7 (B)",
+        "update": "20250901",
+        "version": "2024.8.0.61147"
+      },
+      "F-Secure": {
+        "detected": true,
+        "result": "Heuristic.HEUR/AGEN.1345031",
+        "update": "20250901",
+        "version": "18.10.1547.307"
+      },
+      "Fortinet": {
+        "detected": true,
+        "result": "W64/Kryptik.BVR!tr",
+        "update": "20250901",
+        "version": "7.0.30.0"
+      },
+      "GData": {
+        "detected": true,
+        "result": "Dump:Generic.ShellCode.Marte.2.FE63D5A7",
+        "update": "20250901",
+        "version": "GD:27.41629AVA:64.29743"
+      },
+      "Google": {
+        "detected": true,
+        "result": "Detected",
+        "update": "20250901",
+        "version": "1756690233"
+      },
+      "Gridinsoft": {
+        "detected": true,
+        "result": "Trojan.Win64.CobaltStrike.tr",
+        "update": "20250901",
+        "version": "1.0.223.174"
+      },
+      "Ikarus": {
+        "detected": true,
+        "result": "Trojan.Win64.Cobaltstrike",
+        "update": "20250831",
+        "version": "6.4.16.0"
+      },
+      "Jiangmin": {
+        "detected": true,
+        "result": "Trojan.CozyDuke.dk",
+        "update": "20250831",
+        "version": "16.0.100"
+      },
+      "K7AntiVirus": {
+        "detected": true,
+        "result": "Trojan ( 0058fadf1 )",
+        "update": "20250901",
+        "version": "14.3.56878"
+      },
+      "K7GW": {
+        "detected": true,
+        "result": "Trojan ( baba064c1 )",
+        "update": "20250831",
+        "version": "14.3.56877"
+      },
+      "Kaspersky": {
+        "detected": true,
+        "result": "HEUR:Trojan.Win64.CobaltStrike.gen",
+        "update": "20250901",
+        "version": "22.0.1.28"
+      },
+      "Kingsoft": {
+        "detected": true,
+        "result": "malware.kb.a.900",
+        "update": "20250831",
+        "version": "None"
+      },
+      "Lionic": {
+        "detected": true,
+        "result": "Trojan.Win32.CobaltStrike.4!c",
+        "update": "20250831",
+        "version": "8.16"
+      },
+      "Malwarebytes": {
+        "detected": true,
+        "result": "Generic.Malware.AI.DDS",
+        "update": "20250901",
+        "version": "3.1.0.150"
+      },
+      "MaxSecure": {
+        "detected": true,
+        "result": "Trojan.Malware.121218.susgen",
+        "update": "20250829",
+        "version": "1.0.0.1"
+      },
+      "McAfeeD": {
+        "detected": true,
+        "result": "ti!9C9E6C54EB96",
+        "update": "20250901",
+        "version": "1.2.0.10275"
+      },
+      "MicroWorld-eScan": {
+        "detected": true,
+        "result": "Dump:Generic.ShellCode.Marte.2.FE63D5A7",
+        "update": "20250901",
+        "version": "14.0.409.0"
+      },
+      "Microsoft": {
+        "detected": true,
+        "result": "Backdoor:Win64/CobaltStrike!pz",
+        "update": "20250831",
+        "version": "1.1.25070.4"
+      },
+      "NANO-Antivirus": {
+        "detected": true,
+        "result": "Trojan.Win64.CobaltStrike.lbhrgm",
+        "update": "20250831",
+        "version": "1.0.170.26895"
+      },
+      "Paloalto": {
+        "detected": true,
+        "result": "generic.ml",
+        "update": "20250901",
+        "version": "0.9.0.1003"
+      },
+      "Panda": {
+        "detected": true,
+        "result": "Trj/GdSda.A",
+        "update": "20250831",
+        "version": "4.6.4.2"
+      },
+      "Rising": {
+        "detected": true,
+        "result": "Backdoor.CobaltStrike/x64!1.E382 (CLASSIC)",
+        "update": "20250831",
+        "version": "25.0.0.28"
+      },
+      "SUPERAntiSpyware": {
+        "detected": false,
+        "result": null,
+        "update": "20250829",
+        "version": "5.6.0.1032"
+      },
+      "Sangfor": {
+        "detected": true,
+        "result": "Trojan.Win32.CobaltStrike",
+        "update": "20250831",
+        "version": "2.22.3.0"
+      },
+      "SentinelOne": {
+        "detected": true,
+        "result": "Static AI - Malicious PE",
+        "update": "20250827",
+        "version": "7.3.0.8"
+      },
+      "Skyhigh": {
+        "detected": true,
+        "result": "BehavesLike.Win64.CobaltStrike.lm",
+        "update": "20250831",
+        "version": "v2021.2.0+4045"
+      },
+      "Sophos": {
+        "detected": true,
+        "result": "ATK/Cobalt-JW",
+        "update": "20250831",
+        "version": "3.1.2.0"
+      },
+      "Symantec": {
+        "detected": true,
+        "result": "Backdoor.Cobalt",
+        "update": "20250831",
+        "version": "1.22.0.0"
+      },
+      "TACHYON": {
+        "detected": true,
+        "result": "Trojan/W64.CobaltStrike.19456",
+        "update": "20250829",
+        "version": "2025-08-29.02"
+      },
+      "Tencent": {
+        "detected": true,
+        "result": "Trojan.Win64.Cobaltstrike.ya",
+        "update": "20250901",
+        "version": "1.0.0.1"
+      },
+      "Trapmine": {
+        "detected": false,
+        "result": null,
+        "update": "20250819",
+        "version": "4.0.4.0"
+      },
+      "TrellixENS": {
+        "detected": true,
+        "result": "CobaltStrike-so!35DFA6DBFAEA",
+        "update": "20250831",
+        "version": "6.0.6.653"
+      },
+      "TrendMicro": {
+        "detected": true,
+        "result": "Backdoor.Win64.COBEACON.SMA",
+        "update": "20250901",
+        "version": "24.550.0.1002"
+      },
+      "TrendMicro-HouseCall": {
+        "detected": true,
+        "result": "Backdoor.Win64.COBEACON.SMA",
+        "update": "20250901",
+        "version": "24.550.0.1002"
+      },
+      "VBA32": {
+        "detected": true,
+        "result": "Backdoor.Win64.CobaltStrike",
+        "update": "20250829",
+        "version": "5.4.0"
+      },
+      "VIPRE": {
+        "detected": true,
+        "result": "Dump:Generic.ShellCode.Marte.2.FE63D5A7",
+        "update": "20250831",
+        "version": "6.0.0.35"
+      },
+      "Varist": {
+        "detected": true,
+        "result": "W64/Kryptik.GRO",
+        "update": "20250901",
+        "version": "6.6.1.3"
+      },
+      "ViRobot": {
+        "detected": true,
+        "result": "Trojan.Win.Z.Cobaltstrike.19456.EAP",
+        "update": "20250901",
+        "version": "2014.3.20.0"
+      },
+      "VirIT": {
+        "detected": true,
+        "result": "Trojan.Win64.Genus.BRF",
+        "update": "20250829",
+        "version": "9.5.1029"
+      },
+      "Webroot": {
+        "detected": true,
+        "result": "W32.Malware.Gen",
+        "update": "20250227",
+        "version": "1.9.0.8"
+      },
+      "Xcitium": {
+        "detected": false,
+        "result": null,
+        "update": "20250831",
+        "version": "38004"
+      },
+      "Yandex": {
+        "detected": false,
+        "result": null,
+        "update": "20250831",
+        "version": "5.5.2.24"
+      },
+      "Zillya": {
+        "detected": false,
+        "result": null,
+        "update": "20250830",
+        "version": "2.0.0.5435"
+      },
+      "ZoneAlarm": {
+        "detected": true,
+        "result": "ATK/Cobalt-JW",
+        "update": "20250831",
+        "version": "6.19-108463199"
+      },
+      "Zoner": {
+        "detected": false,
+        "result": null,
+        "update": "20250831",
+        "version": "2.2.2.0"
+      },
+      "alibabacloud": {
+        "detected": true,
+        "result": "Backdoor:Win/Cobaltstrike",
+        "update": "20250321",
+        "version": "2.2.0"
+      },
+      "huorong": {
+        "detected": true,
+        "result": "Backdoor/CobaltStrike.d",
+        "update": "20250831",
+        "version": "d2da07c:d2da07c:c6936c0:c6936c0"
+      },
+      "tehtris": {
+        "detected": false,
+        "result": null,
+        "update": "20250901",
+        "version": "v0.1.4"
+      }
+    },
+    "response_code": 1,
+    "process_info": {
+      "pid": 1900,
+      "name": "sysinfo.exe",
+      "exe": "C:\\Users\\Administrator\\Downloads\\sysinfo.exe"
+    }
+  },
+  {
+    "sha1": "9bf3528fa0e36fe2be2358a9db13f34efd064baa",
+    "scan_date": "2025-09-07 06:33:38",
+    "positives": 50,
+    "total": 72,
+    "permalink": "https://www.virustotal.com/gui/file/6b76abca8f35fff263c12beaaf521405a1d3743abde3bc20d8415272b2c5a140/detection/f-6b76abca8f35fff263c12beaaf521405a1d3743abde3bc20d8415272b2c5a140-1757226818",
+    "scans": {
+      "ALYac": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "2.0.0.10"
+      },
+      "APEX": {
+        "detected": true,
+        "result": "Malicious",
+        "update": "20250904",
+        "version": "6.694"
+      },
+      "AVG": {
+        "detected": true,
+        "result": "Win32:MalwareX-gen [Cryp]",
+        "update": "20250907",
+        "version": "23.9.8494.0"
+      },
+      "Acronis": {
+        "detected": false,
+        "result": null,
+        "update": "20240328",
+        "version": "1.2.0.121"
+      },
+      "AhnLab-V3": {
+        "detected": true,
+        "result": "Trojan/Win.Taskun.C5795564",
+        "update": "20250907",
+        "version": "3.28.0.10568"
+      },
+      "Alibaba": {
+        "detected": true,
+        "result": "Trojan:MSIL/Taskun.9521d0e7",
+        "update": "20190527",
+        "version": "0.3.0.5"
+      },
+      "Antiy-AVL": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "3.0"
+      },
+      "Arcabit": {
+        "detected": true,
+        "result": "Trojan.Generic.D49AE706",
+        "update": "20250907",
+        "version": "2025.0.0.23"
+      },
+      "Avast": {
+        "detected": true,
+        "result": "Win32:MalwareX-gen [Cryp]",
+        "update": "20250907",
+        "version": "23.9.8494.0"
+      },
+      "Avira": {
+        "detected": true,
+        "result": "HEUR/AGEN.1378429",
+        "update": "20250907",
+        "version": "8.3.3.22"
+      },
+      "Baidu": {
+        "detected": false,
+        "result": null,
+        "update": "20190318",
+        "version": "1.0.0.2"
+      },
+      "BitDefender": {
+        "detected": true,
+        "result": "Trojan.GenericKD.77260550",
+        "update": "20250907",
+        "version": "7.2"
+      },
+      "Bkav": {
+        "detected": true,
+        "result": "W32.AIDetectMalware.CS",
+        "update": "20250906",
+        "version": "2.0.0.1"
+      },
+      "CAT-QuickHeal": {
+        "detected": true,
+        "result": "cld.trojan.msil",
+        "update": "20250905",
+        "version": "22.00"
+      },
+      "CMC": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "2.4.2022.1"
+      },
+      "CTX": {
+        "detected": true,
+        "result": "exe.trojan.msil",
+        "update": "20250907",
+        "version": "2024.8.29.1"
+      },
+      "ClamAV": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "1.4.3.0"
+      },
+      "CrowdStrike": {
+        "detected": true,
+        "result": "win/malicious_confidence_90% (W)",
+        "update": "20231026",
+        "version": "1.0"
+      },
+      "Cylance": {
+        "detected": true,
+        "result": "Unsafe",
+        "update": "20250829",
+        "version": "3.0.0.0"
+      },
+      "Cynet": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "4.0.3.4"
+      },
+      "DeepInstinct": {
+        "detected": true,
+        "result": "MALICIOUS",
+        "update": "20250906",
+        "version": "5.0.0.8"
+      },
+      "DrWeb": {
+        "detected": true,
+        "result": "Trojan.Siggen31.54832",
+        "update": "20250907",
+        "version": "7.0.69.6040"
+      },
+      "ESET-NOD32": {
+        "detected": true,
+        "result": "a variant of MSIL/Kryptik.AOIN",
+        "update": "20250907",
+        "version": "31820"
+      },
+      "Elastic": {
+        "detected": true,
+        "result": "malicious (high confidence)",
+        "update": "20250902",
+        "version": "4.0.223"
+      },
+      "Emsisoft": {
+        "detected": false,
+        "result": null,
+        "update": "20250905",
+        "version": "2024.8.0.61147"
+      },
+      "F-Secure": {
+        "detected": true,
+        "result": "Heuristic.HEUR/AGEN.1378429",
+        "update": "20250907",
+        "version": "18.10.1547.307"
+      },
+      "Fortinet": {
+        "detected": true,
+        "result": "MSIL/Stealer.36680!tr",
+        "update": "20250907",
+        "version": "7.0.30.0"
+      },
+      "GData": {
+        "detected": true,
+        "result": "Trojan.GenericKD.77260550",
+        "update": "20250907",
+        "version": "GD:27.41702AVA:64.29775"
+      },
+      "Google": {
+        "detected": true,
+        "result": "Detected",
+        "update": "20250907",
+        "version": "1757223040"
+      },
+      "Gridinsoft": {
+        "detected": true,
+        "result": "Trojan.Win32.Kryptik.sa",
+        "update": "20250907",
+        "version": "1.0.224.174"
+      },
+      "Ikarus": {
+        "detected": true,
+        "result": "Win32.SuspectCrc",
+        "update": "20250906",
+        "version": "6.4.16.0"
+      },
+      "Jiangmin": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "16.0.100"
+      },
+      "K7AntiVirus": {
+        "detected": true,
+        "result": "Trojan ( 005cd4711 )",
+        "update": "20250907",
+        "version": "14.4.56942"
+      },
+      "K7GW": {
+        "detected": true,
+        "result": "Trojan ( 005cd4711 )",
+        "update": "20250907",
+        "version": "14.4.56942"
+      },
+      "Kaspersky": {
+        "detected": true,
+        "result": "HEUR:Trojan.MSIL.Taskun.gen",
+        "update": "20250907",
+        "version": "22.0.1.28"
+      },
+      "Kingsoft": {
+        "detected": true,
+        "result": "MSIL.Trojan.Taskun.gen",
+        "update": "20250906",
+        "version": "None"
+      },
+      "Lionic": {
+        "detected": true,
+        "result": "Trojan.Win32.Taskun.4!c",
+        "update": "20250907",
+        "version": "8.16"
+      },
+      "Malwarebytes": {
+        "detected": true,
+        "result": "MachineLearning/Anomalous.100%",
+        "update": "20250906",
+        "version": "3.1.0.150"
+      },
+      "MaxSecure": {
+        "detected": false,
+        "result": null,
+        "update": "20250904",
+        "version": "1.0.0.1"
+      },
+      "McAfeeD": {
+        "detected": true,
+        "result": "ti!6B76ABCA8F35",
+        "update": "20250907",
+        "version": "1.2.0.10275"
+      },
+      "MicroWorld-eScan": {
+        "detected": true,
+        "result": "Trojan.GenericKD.77260550",
+        "update": "20250907",
+        "version": "14.0.409.0"
+      },
+      "Microsoft": {
+        "detected": true,
+        "result": "Trojan:MSIL/Taskun.ZIO!MTB",
+        "update": "20250907",
+        "version": "1.1.25070.4"
+      },
+      "NANO-Antivirus": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "1.0.170.26895"
+      },
+      "Paloalto": {
+        "detected": true,
+        "result": "generic.ml",
+        "update": "20250907",
+        "version": "0.9.0.1003"
+      },
+      "Panda": {
+        "detected": true,
+        "result": "Trj/GdSda.A",
+        "update": "20250906",
+        "version": "4.6.4.2"
+      },
+      "Rising": {
+        "detected": true,
+        "result": "Spyware.AgentTesla!8.10E35 (CLOUD)",
+        "update": "20250907",
+        "version": "25.0.0.28"
+      },
+      "SUPERAntiSpyware": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "5.6.0.1032"
+      },
+      "Sangfor": {
+        "detected": true,
+        "result": "Spyware.Msil.Taskun.Vt5k",
+        "update": "20250905",
+        "version": "2.22.3.0"
+      },
+      "SentinelOne": {
+        "detected": false,
+        "result": null,
+        "update": "20250827",
+        "version": "7.3.0.8"
+      },
+      "Skyhigh": {
+        "detected": true,
+        "result": "BehavesLike.Win32.Generic.bc",
+        "update": "20250906",
+        "version": "v2021.2.0+4045"
+      },
+      "Sophos": {
+        "detected": true,
+        "result": "Troj/Krypt-ABH",
+        "update": "20250906",
+        "version": "3.1.2.0"
+      },
+      "Symantec": {
+        "detected": true,
+        "result": "MSIL.Packed.19",
+        "update": "20250906",
+        "version": "1.22.0.0"
+      },
+      "TACHYON": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "2025-09-07.01"
+      },
+      "Tencent": {
+        "detected": true,
+        "result": "Win32.Trojan.Agen.Ckjl",
+        "update": "20250907",
+        "version": "1.0.0.1"
+      },
+      "Trapmine": {
+        "detected": true,
+        "result": "malicious.moderate.ml.score",
+        "update": "20250819",
+        "version": "4.0.4.0"
+      },
+      "TrellixENS": {
+        "detected": true,
+        "result": "Artemis!652BEEBD1248",
+        "update": "20250906",
+        "version": "6.0.6.653"
+      },
+      "TrendMicro": {
+        "detected": true,
+        "result": "TrojanSpy.Win32.NEGASTEAL.YXFIEZ",
+        "update": "20250907",
+        "version": "24.550.0.1002"
+      },
+      "TrendMicro-HouseCall": {
+        "detected": true,
+        "result": "Trojan.Win32.VSX.PE04C9l",
+        "update": "20250907",
+        "version": "24.550.0.1002"
+      },
+      "VBA32": {
+        "detected": false,
+        "result": null,
+        "update": "20250905",
+        "version": "5.4.0"
+      },
+      "VIPRE": {
+        "detected": true,
+        "result": "Trojan.GenericKD.77260550",
+        "update": "20250906",
+        "version": "6.0.0.35"
+      },
+      "Varist": {
+        "detected": true,
+        "result": "W32/MSIL_Kryptik.MJN.gen!Eldorado",
+        "update": "20250907",
+        "version": "6.6.1.3"
+      },
+      "ViRobot": {
+        "detected": false,
+        "result": null,
+        "update": "20250906",
+        "version": "2014.3.20.0"
+      },
+      "VirIT": {
+        "detected": false,
+        "result": null,
+        "update": "20250905",
+        "version": "9.5.1034"
+      },
+      "Webroot": {
+        "detected": false,
+        "result": null,
+        "update": "20250227",
+        "version": "1.10.0.2"
+      },
+      "Xcitium": {
+        "detected": false,
+        "result": null,
+        "update": "20250905",
+        "version": "38018"
+      },
+      "Yandex": {
+        "detected": true,
+        "result": "Trojan.Igent.b44LBn.1",
+        "update": "20250906",
+        "version": "5.5.2.24"
+      },
+      "Zillya": {
+        "detected": false,
+        "result": null,
+        "update": "20250905",
+        "version": "2.0.0.5440"
+      },
+      "ZoneAlarm": {
+        "detected": true,
+        "result": "Troj/Krypt-AQM",
+        "update": "20250906",
+        "version": "6.19-108463378"
+      },
+      "Zoner": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "2.2.2.0"
+      },
+      "alibabacloud": {
+        "detected": true,
+        "result": "Trojan:MSIL/Taskun.ZLX2XJC",
+        "update": "20250321",
+        "version": "2.2.0"
+      },
+      "huorong": {
+        "detected": true,
+        "result": "HEUR:TrojanSpy/MSIL.AgentTesla.sl",
+        "update": "20250906",
+        "version": "97508f0:97508f0:994f5a9:994f5a9"
+      },
+      "tehtris": {
+        "detected": false,
+        "result": null,
+        "update": "20250907",
+        "version": "v0.1.4"
+      }
+    },
+    "response_code": 1,
+    "process_info": {
+      "pid": 4352,
+      "name": "csrss.exe",
+      "exe": "C:\\Windows\\csrss.exe"
+    }
+  }
+]

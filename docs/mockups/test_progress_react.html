@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Progress Bar Integration</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1976d2;
+        }
+        .console {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        .success { color: #66bb6a; }
+        .error { color: #ef5350; }
+        .warning { color: #ffb74d; }
+    </style>
+</head>
+<body>
+    <div class="test-section">
+        <h1>🧪 Test Forensic Triage Progress Integration</h1>
+        <p style="color: #666;">ทดสอบว่า Progress Bar component integrate ถูกต้องหรือไม่</p>
+
+        <h3>ขั้นตอนที่ 1: ทดสอบ Event Dispatching</h3>
+        <button onclick="testEventDispatch()">Test Event Dispatch</button>
+        <button onclick="testMultipleEvents()">Test Multiple Events</button>
+
+        <h3 style="margin-top: 20px;">ขั้นตอนที่ 2: ตรวจสอบใน Web UI</h3>
+        <ol style="color: #666;">
+            <li>เปิด Web UI: <a href="http://localhost:3000" target="_blank">http://localhost:3000</a></li>
+            <li>ไปที่ Forensic > Triage > Analysis</li>
+            <li>เปิด Browser Console (F12)</li>
+            <li>เลือก Forensic Triage Collection tool</li>
+            <li>กด Start Analysis</li>
+            <li>ดูว่า Progress Bar ปรากฏหรือไม่</li>
+        </ol>
+
+        <h3 style="margin-top: 20px;">ข้อมูลสำหรับ Debug:</h3>
+        <div class="console" id="console"></div>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const consoleDiv = document.getElementById('console');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : type === 'success' ? 'success' : type === 'warning' ? 'warning' : '';
+            consoleDiv.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function testEventDispatch() {
+            log('🧪 Testing event dispatch...', 'info');
+
+            const testData = {
+                clientId: 'C.test123',
+                flowId: 'F.test456',
+                hostname: 'TEST-MACHINE'
+            };
+
+            log(`Creating event with data: ${JSON.stringify(testData)}`, 'info');
+
+            const event = new CustomEvent('forensic-triage-start', {
+                detail: testData
+            });
+
+            log('Dispatching event...', 'info');
+            window.dispatchEvent(event);
+            log('✅ Event dispatched!', 'success');
+
+            log('', 'info');
+            log('Now check:', 'warning');
+            log('1. Browser console for any listeners', 'warning');
+            log('2. React DevTools for state changes', 'warning');
+            log('3. Network tab for API calls', 'warning');
+        }
+
+        function testMultipleEvents() {
+            log('🧪 Testing multiple events...', 'info');
+
+            const flows = [
+                { clientId: 'C.test001', flowId: 'F.flow001', hostname: 'MACHINE-001' },
+                { clientId: 'C.test002', flowId: 'F.flow002', hostname: 'MACHINE-002' },
+                { clientId: 'C.test003', flowId: 'F.flow003', hostname: 'MACHINE-003' }
+            ];
+
+            flows.forEach((flow, index) => {
+                setTimeout(() => {
+                    log(`Dispatching event ${index + 1}/3 for ${flow.hostname}...`, 'info');
+
+                    const event = new CustomEvent('forensic-triage-start', {
+                        detail: flow
+                    });
+
+                    window.dispatchEvent(event);
+                    log(`✅ Event ${index + 1} dispatched!`, 'success');
+                }, index * 500);
+            });
+
+            setTimeout(() => {
+                log('', 'info');
+                log('All events dispatched!', 'success');
+                log('Check Web UI for 3 progress bars', 'warning');
+            }, 2000);
+        }
+
+        // Test if event listener is registered
+        window.addEventListener('forensic-triage-start', (event) => {
+            log('✅ Event listener caught event!', 'success');
+            log(`Data: ${JSON.stringify(event.detail)}`, 'success');
+        });
+
+        // Initial message
+        log('🚀 Test page loaded', 'success');
+        log('Ready to test event dispatching', 'info');
+        log('', 'info');
+    </script>
+</body>
+</html>

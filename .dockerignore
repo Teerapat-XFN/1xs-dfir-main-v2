@@ -1,0 +1,93 @@
+# Dependencies and virtual environments
+node_modules/
+velociraptor_agent/env/
+volatility_agent/env/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Development environment files
+.env
+.env.local
+.env.bu
+*.log
+*.log.*
+logs/
+.DS_Store
+.vscode/
+.claude/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Build outputs
+build/
+*.egg-info/
+
+# Test files
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+sample_*.json
+sample_*.txt
+
+# OS generated files
+Thumbs.db
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# IDE files
+.idea/
+*.sublime-project
+*.sublime-workspace
+.project
+.pydevproject
+
+# Documentation (keep essential docs)
+*.md
+!README.md
+
+# Result files and data directories
+triage_results/
+raw_analysis_data/
+high_risk_sample/
+test_timeline_output/
+pslist_result_*
+*_debug.log
+*_api_debug.log
+uploads/
+
+# Credentials and sensitive files
+*.key
+*.pem
+*.p12
+api.config.yaml
+credentials.json
+
+# Scripts (not needed in production images)
+scripts/
+
+# Frontend handled by its own Dockerfile
+frontend/

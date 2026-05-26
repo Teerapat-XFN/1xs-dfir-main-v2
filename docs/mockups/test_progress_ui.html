@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forensic Triage Progress Test</title>
+    <link rel="stylesheet" href="forensic_triage_progress.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-controls {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .test-controls h2 {
+            margin-top: 0;
+        }
+        .test-controls button {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .test-controls button:hover {
+            background: #1976d2;
+        }
+        .test-controls input {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+        .debug-info {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-controls">
+        <h2>🧪 Forensic Triage Progress Bar Test</h2>
+
+        <div>
+            <h3>Test 1: Manual Progress Bar (No API)</h3>
+            <button onclick="testManualProgressBar()">Show Test Progress Bar</button>
+            <button onclick="testUpdateProgress()">Update Progress (50%)</button>
+            <button onclick="testCompleteProgress()">Complete Progress (100%)</button>
+        </div>
+
+        <hr>
+
+        <div>
+            <h3>Test 2: Real Flow Tracking (Requires API)</h3>
+            <label>Client ID:</label>
+            <input type="text" id="clientId" value="C.1dacb68f8d6a6c22" placeholder="Client ID">
+            <br>
+            <label>Flow ID:</label>
+            <input type="text" id="flowId" value="F.D51EQTEQR09CO" placeholder="Flow ID">
+            <br>
+            <button onclick="testRealTracking()">Start Real Tracking</button>
+            <button onclick="testRestoreFlows()">Restore Active Flows</button>
+        </div>
+
+        <hr>
+
+        <div>
+            <h3>Test 3: Multiple Flows</h3>
+            <button onclick="testMultipleFlows()">Show 3 Progress Bars</button>
+            <button onclick="clearAllProgress()">Clear All</button>
+        </div>
+
+        <div class="debug-info" id="debugInfo">
+            Debug info will appear here...
+        </div>
+    </div>
+
+    <!-- Progress bars will appear here -->
+    <div id="forensic-triage-progress-container"></div>
+
+    <script src="forensic_triage_progress_frontend.js"></script>
+    <script>
+        // Debug logging
+        function log(message) {
+            const debugInfo = document.getElementById('debugInfo');
+            const timestamp = new Date().toLocaleTimeString();
+            debugInfo.innerHTML += `[${timestamp}] ${message}<br>`;
+            debugInfo.scrollTop = debugInfo.scrollHeight;
+            console.log(message);
+        }
+
+        // Test 1: Manual progress bar without API
+        function testManualProgressBar() {
+            log('Creating manual progress bar...');
+
+            const clientId = 'C.test123';
+            const flowId = 'F.test456';
+            const displayName = 'TEST-MACHINE';
+
+            // Use the function from the imported JS
+            createProgressUI(clientId, flowId, displayName);
+
+            log('✓ Progress bar created!');
+            log(`Container ID: forensic-progress-${flowId}`);
+        }
+
+        function testUpdateProgress() {
+            log('Updating progress to 50%...');
+
+            const progressData = {
+                status: 'RUNNING',
+                progress_percent: 50,
+                total_rows: 5000,
+                uploaded_bytes: 50 * 1024 * 1024, // 50 MB
+                expected_bytes: 100 * 1024 * 1024, // 100 MB
+                duration_seconds: 125
+            };
+
+            updateProgressUI('C.test123', 'F.test456', progressData);
+            log('✓ Progress updated to 50%');
+        }
+
+        function testCompleteProgress() {
+            log('Completing progress...');
+
+            const progressData = {
+                status: 'READY',
+                progress_percent: 100,
+                total_rows: 10000,
+                uploaded_bytes: 100 * 1024 * 1024,
+                expected_bytes: 100 * 1024 * 1024,
+                duration_seconds: 250,
+                download_url: 'https://example.com/download'
+            };
+
+            updateProgressUI('C.test123', 'F.test456', progressData);
+            log('✓ Progress completed! Download button should appear');
+        }
+
+        // Test 2: Real tracking with API
+        async function testRealTracking() {
+            const clientId = document.getElementById('clientId').value;
+            const flowId = document.getElementById('flowId').value;
+
+            log(`Starting real tracking for ${flowId}...`);
+
+            try {
+                const result = await startForensicTriageTracking(clientId, flowId, 'TEST-MACHINE');
+                log('✓ Real tracking started!');
+                log(JSON.stringify(result, null, 2));
+            } catch (error) {
+                log('✗ Error: ' + error.message);
+                console.error(error);
+            }
+        }
+
+        async function testRestoreFlows() {
+            log('Restoring active flows...');
+
+            try {
+                await restoreActiveFlows();
+                log('✓ Flows restored!');
+            } catch (error) {
+                log('✗ Error: ' + error.message);
+                console.error(error);
+            }
+        }
+
+        // Test 3: Multiple flows
+        function testMultipleFlows() {
+            log('Creating 3 progress bars...');
+
+            const flows = [
+                { clientId: 'C.test001', flowId: 'F.flow001', name: 'MACHINE-001', progress: 25 },
+                { clientId: 'C.test002', flowId: 'F.flow002', name: 'MACHINE-002', progress: 50 },
+                { clientId: 'C.test003', flowId: 'F.flow003', name: 'MACHINE-003', progress: 75 }
+            ];
+
+            flows.forEach(flow => {
+                createProgressUI(flow.clientId, flow.flowId, flow.name);
+
+                const progressData = {
+                    status: 'RUNNING',
+                    progress_percent: flow.progress,
+                    total_rows: flow.progress * 100,
+                    uploaded_bytes: flow.progress * 1024 * 1024,
+                    expected_bytes: 100 * 1024 * 1024,
+                    duration_seconds: 60
+                };
+
+                updateProgressUI(flow.clientId, flow.flowId, progressData);
+            });
+
+            log('✓ Created 3 progress bars!');
+        }
+
+        function clearAllProgress() {
+            log('Clearing all progress bars...');
+            const container = document.getElementById('forensic-triage-progress-container');
+            container.innerHTML = '';
+            log('✓ All progress bars cleared!');
+        }
+
+        // Initial check
+        window.addEventListener('DOMContentLoaded', () => {
+            log('Page loaded. Ready for testing!');
+            log('Progress container found: ' + (document.getElementById('forensic-triage-progress-container') ? 'YES' : 'NO'));
+            log('CSS loaded: ' + (getComputedStyle(document.body).fontFamily ? 'YES' : 'NO'));
+            log('JS functions available: ' + (typeof startForensicTriageTracking !== 'undefined' ? 'YES' : 'NO'));
+        });
+    </script>
+</body>
+</html>

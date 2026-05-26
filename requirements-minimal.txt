@@ -1,0 +1,32 @@
+# Minimal requirements for Velociraptor Agent
+# Core dependencies only - pip will resolve sub-dependencies
+
+# HTTP clients (compatibility fixed versions)
+httpx==0.28.1
+httpcore==1.0.9
+httpx-sse==0.4.0
+
+# MCP and Velociraptor
+mcp==1.9.0
+pyvelociraptor==0.1.9
+
+# FastAPI server
+fastapi==0.116.1
+uvicorn==0.34.2
+
+# Async HTTP
+aiohttp==3.12.15
+
+# Data validation
+pydantic==2.11.4
+
+# AWS services
+boto3==1.40.26
+
+# Anthropic API
+anthropic==0.52.0
+
+# Utilities
+requests==2.32.3
+PyYAML==6.0.2
+python-dotenv==1.1.0

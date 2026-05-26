@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1XS DFIR Platform - Data Flow Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #fff;
+    color: #333;
+    padding: 40px 60px;
+  }
+  h2.section-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1a7a8a;
+    margin-bottom: 30px;
+  }
+  .diagram-container {
+    position: relative;
+    width: 1150px;
+    height: 620px;
+    margin: 0 auto;
+  }
+  .caption {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 30px;
+  }
+
+  /* Shared box styles */
+  .box {
+    position: absolute;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 2;
+  }
+  .box-teal { background: #0097a7; }
+  .box-blue { background: #1565c0; }
+  .box-red { background: #c62828; }
+  .box-green { background: #2e7d32; }
+  .box-orange { background: #e65100; }
+  .box-purple { background: #6a1b9a; }
+  .box-dark { background: #37474f; }
+
+  /* Group containers */
+  .group {
+    position: absolute;
+    border: 2px solid #cfd8dc;
+    border-radius: 10px;
+    background: #fafafa;
+    z-index: 1;
+  }
+  .group-title {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 17px;
+    font-weight: bold;
+    color: #263238;
+    white-space: nowrap;
+  }
+  .group .item {
+    position: absolute;
+    background: #1565c0;
+    color: #fff;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    z-index: 2;
+  }
+
+  /* Vertical label bar */
+  .v-label {
+    position: absolute;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    background: #1565c0;
+    color: #fff;
+    padding: 16px 10px;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 6px;
+    letter-spacing: 2px;
+    z-index: 3;
+  }
+
+  /* SVG layer */
+  .svg-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Icon containers */
+  .icon-abs {
+    position: absolute;
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+
+<h2 class="section-title">2.2.4 Data Flow Architecture - 1XS DFIR Platform</h2>
+
+<div class="diagram-container">
+
+  <!-- ==================== SVG ARROWS ==================== -->
+  <svg class="svg-layer" viewBox="0 0 1150 620">
+    <defs>
+      <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#78909c"/>
+      </marker>
+      <marker id="arr-b" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#1565c0"/>
+      </marker>
+      <marker id="arr-both" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#546e7a"/>
+      </marker>
+    </defs>
+
+    <!-- Velociraptor Server → MCP Bridge Adaptor -->
+    <line x1="220" y1="110" x2="340" y2="110" stroke="#78909c" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Threat Intel → Threat Intel Adaptor -->
+    <line x1="220" y1="220" x2="340" y2="220" stroke="#78909c" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Memory Dumps → Volatility Adaptor -->
+    <line x1="220" y1="330" x2="340" y2="330" stroke="#78909c" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Frontend → Frontend Adaptor -->
+    <line x1="220" y1="445" x2="340" y2="445" stroke="#78909c" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- YARA → YARA Adaptor -->
+    <line x1="220" y1="545" x2="340" y2="510" stroke="#78909c" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Transform (gear) position ~680,300 -->
+    <!-- Data Adaptor right edge → gear icon -->
+    <line x1="625" y1="310" x2="668" y2="310" stroke="#546e7a" stroke-width="2" marker-end="url(#arr-both)"/>
+
+    <!-- gear icon → Data Lake (database) -->
+    <line x1="712" y1="310" x2="780" y2="310" stroke="#546e7a" stroke-width="2" marker-end="url(#arr-both)"/>
+    <!-- also back arrow -->
+    <line x1="780" y1="320" x2="712" y2="320" stroke="#546e7a" stroke-width="2" marker-end="url(#arr-both)"/>
+
+    <!-- Cloud icons to Velociraptor Server label area -->
+    <line x1="90" y1="45" x2="90" y2="75" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="5,3"/>
+  </svg>
+
+  <!-- ==================== CLOUD ICONS (top-left) ==================== -->
+  <div class="icon-abs" style="left: 40px; top: 8px; display: flex; gap: 8px; align-items: center;">
+    <!-- Cloud icon -->
+    <svg width="48" height="36" viewBox="0 0 64 48">
+      <path d="M52 28 C56 28 60 24 60 20 C60 14 55 10 50 10 C49 10 48 10 47 11 C44 5 38 2 32 2 C24 2 17 7 15 14 C9 14 4 19 4 26 C4 32 9 36 14 36 L52 36 C56 36 60 32 60 28" fill="none" stroke="#64b5f6" stroke-width="2.5"/>
+      <rect x="22" y="22" width="10" height="8" rx="1" fill="none" stroke="#64b5f6" stroke-width="2"/>
+      <line x1="24" y1="26" x2="30" y2="26" stroke="#64b5f6" stroke-width="1.5"/>
+    </svg>
+    <!-- Shield icon -->
+    <svg width="40" height="40" viewBox="0 0 48 48">
+      <path d="M24 4 L6 14 V24 C6 36 14 44 24 46 C34 44 42 36 42 24 V14 Z" fill="#e0f2f1" stroke="#26a69a" stroke-width="2.5"/>
+      <path d="M18 24 L22 28 L30 18" stroke="#26a69a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span style="font-size: 12px; color: #78909c; margin-left: 4px;">Endpoint<br>Data</span>
+  </div>
+
+  <!-- ==================== LEFT: DATA SOURCES ==================== -->
+
+  <!-- Velociraptor Server -->
+  <div class="box box-teal" style="left: 30px; top: 80px; width: 190px; height: 55px; font-size: 13px;">
+    Velociraptor Server<br><span style="font-size:10px; color:#b2ebf2; font-weight:400;">EDR / gRPC + VQL</span>
+  </div>
+
+  <!-- Threat Intelligence -->
+  <div class="box box-teal" style="left: 30px; top: 190px; width: 190px; height: 55px; font-size: 13px;">
+    Threat Intelligence<br><span style="font-size:10px; color:#b2ebf2; font-weight:400;">VirusTotal / MalwareBazaar</span>
+  </div>
+
+  <!-- Memory Dumps -->
+  <div class="box box-red" style="left: 30px; top: 305px; width: 190px; height: 50px; font-size: 13px;">
+    Memory Dumps<br><span style="font-size:10px; color:#ffcdd2; font-weight:400;">RAM Acquisition</span>
+  </div>
+
+  <!-- Frontend / User Input -->
+  <div class="box box-teal" style="left: 30px; top: 415px; width: 190px; height: 55px; font-size: 13px;">
+    Frontend (React)<br><span style="font-size:10px; color:#b2ebf2; font-weight:400;">User Input / :8900</span>
+  </div>
+
+  <!-- YARA Rules -->
+  <div class="box box-green" style="left: 30px; top: 520px; width: 190px; height: 50px; font-size: 13px;">
+    YARA Rules<br><span style="font-size:10px; color:#c8e6c9; font-weight:400;">Malware Signatures</span>
+  </div>
+
+  <!-- ==================== MIDDLE: DATA ADAPTOR ==================== -->
+  <div class="group" style="left: 330px; top: 50px; width: 270px; height: 520px;">
+    <div class="group-title">Data Adaptor</div>
+
+    <div class="item" style="top: 55px; left: 20px; width: 220px; height: 42px; display:flex; align-items:center; justify-content:center;">
+      MCP Bridge Adaptor<br><span style="font-size:10px; color:#bbdefb; font-weight:400;">Supergateway + FastMCP</span>
+    </div>
+
+    <div class="item" style="top: 120px; left: 20px; width: 220px; height: 42px; display:flex; align-items:center; justify-content:center;">
+      Threat Intel Connector<br><span style="font-size:10px; color:#bbdefb; font-weight:400;">VirusTotal + MalwareBazaar</span>
+    </div>
+
+    <div class="item" style="top: 185px; left: 20px; width: 220px; height: 42px; display:flex; align-items:center; justify-content:center;">
+      Volatility Adaptor<br><span style="font-size:10px; color:#bbdefb; font-weight:400;">Memory Analysis Engine</span>
+    </div>
+
+    <div class="item" style="top: 250px; left: 20px; width: 220px; height: 42px; display:flex; align-items:center; justify-content:center;">
+      Velociraptor API<br><span style="font-size:10px; color:#bbdefb; font-weight:400;">FastAPI :9001</span>
+    </div>
+
+    <div class="item" style="top: 315px; left: 20px; width: 220px; height: 42px; display:flex; align-items:center; justify-content:center;">
+      Forensic Triage Collector<br><span style="font-size:10px; color:#bbdefb; font-weight:400;">Disk + Artifact Collection</span>
+    </div>
+
+    <div class="item" style="top: 385px; left: 20px; width: 220px; height: 42px; display:flex; align-items:center; justify-content:center;">
+      Frontend API Handler<br><span style="font-size:10px; color:#bbdefb; font-weight:400;">REST Endpoints</span>
+    </div>
+
+    <div class="item" style="top: 450px; left: 20px; width: 220px; height: 42px; display:flex; align-items:center; justify-content:center;">
+      YARA Scan Engine<br><span style="font-size:10px; color:#bbdefb; font-weight:400;">Rule Matching</span>
+    </div>
+  </div>
+
+  <!-- ==================== VERTICAL LABEL: Transform Data ==================== -->
+  <div class="v-label" style="left: 610px; top: 120px; height: 380px;">
+    AI / LLM Analysis
+  </div>
+
+  <!-- ==================== GEAR ICON (Transform) ==================== -->
+  <div class="icon-abs" style="left: 658px; top: 280px;">
+    <svg width="60" height="60" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="28" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/>
+      <!-- Gear shape -->
+      <path d="M32 12 L35 18 L42 16 L40 23 L46 26 L42 30 L46 36 L40 36 L42 42 L35 40 L32 46 L29 40 L22 42 L24 36 L18 36 L22 30 L18 26 L24 23 L22 16 L29 18 Z" fill="#546e7a" stroke="#37474f" stroke-width="1"/>
+      <circle cx="32" cy="30" r="7" fill="#eceff1" stroke="#37474f" stroke-width="1.5"/>
+      <!-- Small arrows around gear -->
+      <path d="M26 10 Q32 6 38 10" fill="none" stroke="#546e7a" stroke-width="1.5"/>
+      <path d="M26 50 Q32 54 38 50" fill="none" stroke="#546e7a" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <!-- ==================== RIGHT: FORENSIC DATA LAKE ==================== -->
+  <div class="group" style="left: 760px; top: 50px; width: 370px; height: 520px;">
+    <div class="group-title">Forensic Data Lake</div>
+
+    <!-- Top green boxes: Dashboard + Case Manager -->
+    <div class="item" style="top: 52px; left: 20px; width: 155px; height: 42px; background: #2e7d32; display:flex; align-items:center; justify-content:center;">
+      Analytics Dashboard<br><span style="font-size:10px; color:#c8e6c9; font-weight:400;">KPI &amp; Stats</span>
+    </div>
+    <div class="item" style="top: 52px; left: 190px; width: 155px; height: 42px; background: #2e7d32; display:flex; align-items:center; justify-content:center;">
+      Case Manager<br><span style="font-size:10px; color:#c8e6c9; font-weight:400;">Investigation</span>
+    </div>
+
+    <!-- Database icons (3 stacked cylinders) -->
+    <div class="icon-abs" style="left: 55px; top: 140px;">
+      <!-- DB Stack 1 -->
+      <svg width="80" height="140" viewBox="0 0 80 140">
+        <ellipse cx="40" cy="18" rx="32" ry="12" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.5"/>
+        <rect x="8" y="18" width="64" height="80" fill="#b3e5fc" stroke="none"/>
+        <ellipse cx="40" cy="98" rx="32" ry="12" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.5"/>
+        <line x1="8" y1="18" x2="8" y2="98" stroke="#0288d1" stroke-width="1.5"/>
+        <line x1="72" y1="18" x2="72" y2="98" stroke="#0288d1" stroke-width="1.5"/>
+        <ellipse cx="40" cy="38" rx="32" ry="10" fill="none" stroke="#0288d1" stroke-width="1" opacity="0.5"/>
+        <ellipse cx="40" cy="58" rx="32" ry="10" fill="none" stroke="#0288d1" stroke-width="1" opacity="0.5"/>
+        <ellipse cx="40" cy="78" rx="32" ry="10" fill="none" stroke="#0288d1" stroke-width="1" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- DB Stack 2 (slightly offset) -->
+    <div class="icon-abs" style="left: 120px; top: 155px;">
+      <svg width="80" height="140" viewBox="0 0 80 140">
+        <ellipse cx="40" cy="18" rx="32" ry="12" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.5"/>
+        <rect x="8" y="18" width="64" height="80" fill="#b3e5fc" stroke="none"/>
+        <ellipse cx="40" cy="98" rx="32" ry="12" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.5"/>
+        <line x1="8" y1="18" x2="8" y2="98" stroke="#0288d1" stroke-width="1.5"/>
+        <line x1="72" y1="18" x2="72" y2="98" stroke="#0288d1" stroke-width="1.5"/>
+        <ellipse cx="40" cy="38" rx="32" ry="10" fill="none" stroke="#0288d1" stroke-width="1" opacity="0.5"/>
+        <ellipse cx="40" cy="58" rx="32" ry="10" fill="none" stroke="#0288d1" stroke-width="1" opacity="0.5"/>
+        <ellipse cx="40" cy="78" rx="32" ry="10" fill="none" stroke="#0288d1" stroke-width="1" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- DB Labels -->
+    <div style="position:absolute; top: 320px; left: 20px; width: 330px; z-index: 5;">
+      <div style="display:flex; flex-direction:column; gap: 10px;">
+        <div class="item" style="position:relative; width: 310px; height: 36px; background: #37474f; display:flex; align-items:center; justify-content:center;">
+          PostgreSQL &mdash; Cases, Notes, Timeline
+        </div>
+        <div class="item" style="position:relative; width: 310px; height: 36px; background: #37474f; display:flex; align-items:center; justify-content:center;">
+          File System &mdash; triage_results/ JSON
+        </div>
+        <div class="item" style="position:relative; width: 310px; height: 36px; background: #37474f; display:flex; align-items:center; justify-content:center;">
+          Velociraptor VFS &mdash; Collected Artifacts
+        </div>
+        <div class="item" style="position:relative; width: 310px; height: 36px; background: #0097a7; display:flex; align-items:center; justify-content:center;">
+          AI Analysis Results &mdash; LLM Insights
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="caption">รูปที่ 2 การทำงานของ Forensic Data Lake System - 1XS DFIR Platform</p>
+
+</body>
+</html>

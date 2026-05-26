@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forensic Triage Progress Bar - Standalone Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .test-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .test-panel h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .test-panel p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #4caf50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        button.secondary {
+            background: #2196F3;
+        }
+
+        button.secondary:hover {
+            background: #0b7dda;
+        }
+
+        button.danger {
+            background: #f44336;
+        }
+
+        button.danger:hover {
+            background: #da190b;
+        }
+
+        .console-output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+
+        .console-output div {
+            margin-bottom: 5px;
+            padding: 2px 0;
+        }
+
+        .console-output .info {
+            color: #4fc3f7;
+        }
+
+        .console-output .success {
+            color: #81c784;
+        }
+
+        .console-output .error {
+            color: #e57373;
+        }
+
+        .console-output .warning {
+            color: #ffb74d;
+        }
+
+        /* Progress Bar Styles (from ForensicTriageProgress.css) */
+        .forensic-triage-progress-container {
+            width: 100%;
+        }
+
+        .forensic-triage-progress {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .forensic-triage-progress:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .progress-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .progress-dismiss {
+            background: transparent;
+            border: none;
+            color: #999;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            text-align: center;
+            margin: 0;
+        }
+
+        .progress-dismiss:hover {
+            background: #f5f5f5;
+            color: #333;
+            border-radius: 4px;
+        }
+
+        .progress-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .progress-info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .progress-info-label {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .progress-info-value {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .progress-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .progress-status.PENDING {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .progress-status.RUNNING {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .progress-status.PREPARING {
+            background: #e7d4ff;
+            color: #6f42c1;
+        }
+
+        .progress-status.READY {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .progress-status.FINISHED {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .progress-status.ERROR {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .progress-bar-container {
+            background: #e0e0e0;
+            border-radius: 8px;
+            height: 24px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .progress-download {
+            margin-top: 12px;
+        }
+
+        .download-btn {
+            background: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .download-btn:hover {
+            background: #45a049;
+        }
+
+        .progress-error {
+            background: #f8d7da;
+            color: #842029;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="test-panel">
+            <h2>🧪 Forensic Triage Progress Bar - Standalone Test</h2>
+            <p>ทดสอบ Progress Bar โดยไม่ต้องรัน Web UI เต็มระบบ</p>
+
+            <button onclick="addTestFlow()">🚀 Add Test Progress Bar</button>
+            <button class="secondary" onclick="updateProgress()">⏫ Update Progress (25%)</button>
+            <button class="secondary" onclick="simulateComplete()">✅ Simulate Complete</button>
+            <button class="danger" onclick="clearAll()">🗑️ Clear All</button>
+
+            <div class="console-output" id="console">
+                <div class="info">📊 Console output will appear here...</div>
+            </div>
+        </div>
+
+        <!-- Progress Container -->
+        <div class="forensic-triage-progress-container" id="progress-container">
+            <!-- Progress bars will be added here -->
+        </div>
+    </div>
+
+    <script>
+        let flowCounter = 1;
+        let progressData = {};
+
+        function log(message, type = 'info') {
+            const console = document.getElementById('console');
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            console.appendChild(div);
+            console.scrollTop = console.scrollHeight;
+        }
+
+        function addTestFlow() {
+            const clientId = `C.test${flowCounter}`;
+            const flowId = `F.test${flowCounter}`;
+            const hostname = `TEST-MACHINE-${flowCounter}`;
+
+            log(`🚀 Adding test flow: ${flowId}`, 'success');
+
+            // Initialize progress data
+            progressData[flowId] = {
+                clientId,
+                flowId,
+                hostname,
+                status: 'PENDING',
+                progress_percent: 0,
+                total_rows: 0,
+                uploaded_bytes: 0,
+                expected_bytes: 1024 * 1024 * 100, // 100 MB
+                duration_seconds: 0
+            };
+
+            renderProgressBar(flowId);
+            flowCounter++;
+        }
+
+        function updateProgress() {
+            const flowIds = Object.keys(progressData);
+            if (flowIds.length === 0) {
+                log('⚠️ No flows to update. Add a test flow first.', 'warning');
+                return;
+            }
+
+            flowIds.forEach(flowId => {
+                const data = progressData[flowId];
+                if (data.status !== 'FINISHED' && data.status !== 'ERROR') {
+                    // Update progress
+                    data.progress_percent = Math.min(100, data.progress_percent + 25);
+                    data.total_rows += 1000;
+                    data.uploaded_bytes += 1024 * 1024 * 25; // 25 MB
+                    data.duration_seconds += 30;
+
+                    if (data.progress_percent >= 100) {
+                        data.status = 'FINISHED';
+                        log(`✅ Flow ${flowId} completed!`, 'success');
+                    } else {
+                        data.status = 'RUNNING';
+                    }
+
+                    renderProgressBar(flowId);
+                    log(`⏫ Updated ${flowId}: ${data.progress_percent}%`, 'info');
+                }
+            });
+        }
+
+        function simulateComplete() {
+            const flowIds = Object.keys(progressData);
+            if (flowIds.length === 0) {
+                log('⚠️ No flows to complete. Add a test flow first.', 'warning');
+                return;
+            }
+
+            flowIds.forEach(flowId => {
+                const data = progressData[flowId];
+                data.status = 'READY';
+                data.progress_percent = 100;
+                data.total_rows = 10000;
+                data.uploaded_bytes = data.expected_bytes;
+                data.duration_seconds = 600; // 10 minutes
+                data.download_url = `http://example.com/download/${flowId}`;
+
+                renderProgressBar(flowId);
+                log(`✅ Simulated completion for ${flowId}`, 'success');
+            });
+        }
+
+        function clearAll() {
+            progressData = {};
+            document.getElementById('progress-container').innerHTML = '';
+            log('🗑️ Cleared all progress bars', 'info');
+        }
+
+        function removeFlow(flowId) {
+            delete progressData[flowId];
+            renderProgressBar(flowId, true);
+            log(`🗑️ Removed flow: ${flowId}`, 'info');
+        }
+
+        function renderProgressBar(flowId, remove = false) {
+            const container = document.getElementById('progress-container');
+            let element = document.getElementById(`progress-${flowId}`);
+
+            if (remove) {
+                if (element) {
+                    element.remove();
+                }
+                return;
+            }
+
+            const data = progressData[flowId];
+            if (!data) return;
+
+            const html = `
+                <div class="forensic-triage-progress" id="progress-${flowId}">
+                    <div class="progress-header">
+                        <span class="progress-title">🔍 Forensic Triage Collection</span>
+                        <button class="progress-dismiss" onclick="removeFlow('${flowId}')">×</button>
+                    </div>
+
+                    <div class="progress-info">
+                        <div class="progress-info-item">
+                            <span class="progress-info-label">Client</span>
+                            <span class="progress-info-value">${data.hostname}</span>
+                        </div>
+                        <div class="progress-info-item">
+                            <span class="progress-info-label">Flow ID</span>
+                            <span class="progress-info-value">${data.flowId}</span>
+                        </div>
+                        <div class="progress-info-item">
+                            <span class="progress-info-label">Status</span>
+                            <span class="progress-status ${data.status}">${data.status}</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: ${data.progress_percent}%">
+                            ${data.progress_percent}%
+                        </div>
+                    </div>
+
+                    <div class="progress-stats">
+                        <div>📊 Collected: ${data.total_rows.toLocaleString()} rows</div>
+                        <div>📤 Uploaded: ${formatBytes(data.uploaded_bytes)} / ${formatBytes(data.expected_bytes)}</div>
+                        <div>⏱️ Duration: ${formatDuration(data.duration_seconds)}</div>
+                    </div>
+
+                    ${data.download_url ? `
+                        <div class="progress-download">
+                            <button class="download-btn" onclick="window.open('${data.download_url}', '_blank')">
+                                📥 Download Results
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            if (element) {
+                element.outerHTML = html;
+            } else {
+                container.insertAdjacentHTML('beforeend', html);
+            }
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 MB';
+            const mb = bytes / (1024 * 1024);
+            const gb = bytes / (1024 * 1024 * 1024);
+            return gb >= 1 ? `${gb.toFixed(2)} GB` : `${mb.toFixed(1)} MB`;
+        }
+
+        function formatDuration(seconds) {
+            if (seconds < 60) return `${seconds}s`;
+            if (seconds < 3600) {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                return `${mins}m ${secs}s`;
+            }
+            const hours = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            return `${hours}h ${mins}m`;
+        }
+
+        // Auto-add a test flow on page load
+        window.onload = () => {
+            log('✅ Page loaded. Click "Add Test Progress Bar" to start!', 'success');
+        };
+    </script>
+</body>
+</html>

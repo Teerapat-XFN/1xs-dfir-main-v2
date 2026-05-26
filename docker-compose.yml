@@ -1,0 +1,155 @@
+services:
+  # ─── Frontend (React + nginx) ───
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - VELOCIRAPTOR_API_URL=${VELOCIRAPTOR_API_URL:-}
+      - VELOCIRAPTOR_GUI_URL=${VELOCIRAPTOR_GUI_URL:-}
+    volumes:
+      - ./logs/nginx:/var/log/nginx
+      - ./certs:/etc/nginx/ssl:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    depends_on:
+      velociraptor-api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # ─── PostgreSQL ───
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRESQL_USERNAME:-onexsec}
+      POSTGRES_PASSWORD: ${POSTGRESQL_PASSWORD:-onexsec}
+      POSTGRES_DB: ${POSTGRESQL_DBNAME:-onexsec_dfir}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRESQL_USERNAME:-onexsec} -d ${POSTGRESQL_DBNAME:-onexsec_dfir}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # ─── Velociraptor API (FastAPI) ───
+  velociraptor-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    ports:
+      - "9001:9001"
+    env_file:
+      - .env
+    environment:
+      - MCP_SSE_ENDPOINT=http://supergateway:8800/sse
+      - MCP_MESSAGE_ENDPOINT=http://supergateway:8800/message
+      - VELOCIRAPTOR_API_PORT=9001
+      - VELOCIRAPTOR_API_HOST=0.0.0.0
+      - VELOCIRAPTOR_API_CONFIG_PATH=/config/api.config.yaml
+      - POSTGRESQL_HOST=${POSTGRESQL_HOST:-postgres}
+      - POSTGRESQL_PORT=${POSTGRESQL_PORT:-5432}
+      - POSTGRESQL_USERNAME=${POSTGRESQL_USERNAME:-onexsec}
+      - POSTGRESQL_PASSWORD=${POSTGRESQL_PASSWORD:-onexsec}
+      - POSTGRESQL_DBNAME=${POSTGRESQL_DBNAME:-onexsec_dfir}
+      - VELOCIRAPTOR_SERVER_HOST=${VELOCIRAPTOR_SERVER_HOST:-10.6.6.54}
+      - VELOCIRAPTOR_SERVER_USER=${VELOCIRAPTOR_SERVER_USER:-mofadmin}
+      - VELOCIRAPTOR_SERVER_IMPORT_PATH=${VELOCIRAPTOR_SERVER_IMPORT_PATH:-/tmp/imports}
+    volumes:
+      - ./database:/code/database
+      - ./triage_results:/code/triage_results
+      - ./uploads/imports:/code/uploads/imports
+      - ./api.config.yaml:/config/api.config.yaml:ro
+      - ./logs:/code/logs
+      - ${SSH_KEY_PATH:-~/.ssh/id_ed25519}:/home/appuser/.ssh/id_ed25519:ro
+      - ${SSH_KNOWN_HOSTS:-~/.ssh/known_hosts}:/home/appuser/.ssh/known_hosts:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    depends_on:
+      supergateway:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # ─── Volatility API (FastAPI) ───
+  volatility-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.volatility
+      args:
+        GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    ports:
+      - "8100:8100"
+    env_file:
+      - .env
+    volumes:
+      - volatility-uploads:/code/app/api/volatility/uploads
+      - ./logs:/code/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # ─── Supergateway + MCP Bridge ───
+  supergateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.supergateway
+    ports:
+      - "8800:8800"
+    env_file:
+      - .env
+    environment:
+      - VELOCIRAPTOR_API_CONFIG_PATH=/config/api.config.yaml
+    volumes:
+      - ./api.config.yaml:/config/api.config.yaml:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.1.15.0/24
+          gateway: 10.1.15.1
+
+volumes:
+  volatility-uploads:
+  pgdata:

@@ -1,0 +1,172 @@
+{
+  "client_id": "C.test123",
+  "generated_at": "2025-10-06T15:39:07.229402",
+  "total_events": 9,
+  "events": [
+    {
+      "timestamp": "2025-10-05T18:30:15",
+      "timestamp_unix": 1759663815,
+      "tool_name": "netstat",
+      "icon": "🌐",
+      "priority": "medium",
+      "event_type": "network_connection",
+      "title": "Network Connection: 192.168.1.100:445 -> 192.168.1.200:54321",
+      "description": "System - Status: ESTABLISHED",
+      "details": {
+        "laddr": "192.168.1.100",
+        "lport": "445",
+        "raddr": "192.168.1.200",
+        "rport": "54321",
+        "status": "ESTABLISHED",
+        "pid": "4",
+        "name": "System"
+      }
+    },
+    {
+      "timestamp": "2025-10-05T18:25:00",
+      "timestamp_unix": 1759663500,
+      "tool_name": "netstat",
+      "icon": "🌐",
+      "priority": "medium",
+      "event_type": "network_connection",
+      "title": "Network Connection: 0.0.0.0:3389 -> 0.0.0.0:0",
+      "description": "TermService - Status: LISTENING",
+      "details": {
+        "laddr": "0.0.0.0",
+        "lport": "3389",
+        "raddr": "0.0.0.0",
+        "rport": "0",
+        "status": "LISTENING",
+        "pid": "1234",
+        "name": "TermService"
+      }
+    },
+    {
+      "timestamp": "2025-10-05T18:00:00",
+      "timestamp_unix": 1759662000,
+      "tool_name": "windows_eventlogs_rdp_auth",
+      "icon": "🖥️",
+      "priority": "medium",
+      "event_type": "rdp_authentication",
+      "title": "Event ID 4624: Security",
+      "description": "Windows Event Log entry",
+      "details": {
+        "computer": "DESKTOP-ABC123",
+        "targetusername": "Administrator",
+        "ipaddress": "192.168.1.50",
+        "eventid": 4624,
+        "channel": "Security"
+      }
+    },
+    {
+      "timestamp": "2025-10-05T17:30:00",
+      "timestamp_unix": 1759660200,
+      "tool_name": "windows_eventlogs_powershell_scriptblock",
+      "icon": "⚡",
+      "priority": "high",
+      "event_type": "powershell_execution",
+      "title": "Event ID 4104: Unknown",
+      "description": "Windows Event Log entry",
+      "details": {
+        "computer": "DESKTOP-ABC123",
+        "eventid": 4104
+      }
+    },
+    {
+      "timestamp": "2025-10-05T17:20:15",
+      "timestamp_unix": 1759659615,
+      "tool_name": "prefetch",
+      "icon": "⚡",
+      "priority": "high",
+      "event_type": "execution",
+      "title": "Prefetch: powershell.exe",
+      "description": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe (Run count: 15)",
+      "details": {
+        "fullpath": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "runcount": "15"
+      }
+    },
+    {
+      "timestamp": "2025-10-05T16:45:30",
+      "timestamp_unix": 1759657530,
+      "tool_name": "userassist",
+      "icon": "👤",
+      "priority": "high",
+      "event_type": "user_activity",
+      "title": "User Activity: mimikatz.exe",
+      "description": "C:\\Users\\Admin\\Downloads\\mimikatz.exe (Run count: 3)",
+      "details": {
+        "fullpath": "C:\\Users\\Admin\\Downloads\\mimikatz.exe",
+        "runcount": "3"
+      }
+    },
+    {
+      "timestamp": "2025-10-05T14:00:00",
+      "timestamp_unix": 1759647600,
+      "tool_name": "windows_eventlogs_cleared",
+      "icon": "🗑️",
+      "priority": "high",
+      "event_type": "log_clearing",
+      "title": "Event ID 1102: Security",
+      "description": "Windows Event Log entry",
+      "details": {
+        "computer": "DESKTOP-ABC123",
+        "subjectusername": "Administrator",
+        "eventid": 1102,
+        "channel": "Security"
+      }
+    },
+    {
+      "timestamp": "2025-10-05T10:00:00",
+      "timestamp_unix": 1759633200,
+      "tool_name": "scheduled_tasks",
+      "icon": "⏰",
+      "priority": "high",
+      "event_type": "scheduled_task",
+      "title": "Scheduled Task: SuspiciousTask",
+      "description": "Path: C:\\Users\\Admin\\malware.exe, Enabled: True",
+      "details": {
+        "taskpath": "C:\\Users\\Admin\\malware.exe",
+        "enabled": "True",
+        "lastresult": "0"
+      }
+    },
+    {
+      "timestamp": "2025-10-04T15:30:00",
+      "timestamp_unix": 1759566600,
+      "tool_name": "amcache",
+      "icon": "📦",
+      "priority": "medium",
+      "event_type": "execution",
+      "title": "Program Execution: cmd.exe",
+      "description": "C:\\Windows\\System32\\cmd.exe",
+      "details": {
+        "fullpath": "C:\\Windows\\System32\\cmd.exe",
+        "sha1": "abc123def456"
+      }
+    }
+  ],
+  "summary": {
+    "earliest_event": "2025-10-04T15:30:00",
+    "latest_event": "2025-10-05T18:30:15",
+    "event_types": [
+      "user_activity",
+      "rdp_authentication",
+      "execution",
+      "log_clearing",
+      "network_connection",
+      "scheduled_task",
+      "powershell_execution"
+    ],
+    "tools_used": [
+      "windows_eventlogs_rdp_auth",
+      "windows_eventlogs_powershell_scriptblock",
+      "amcache",
+      "prefetch",
+      "windows_eventlogs_cleared",
+      "userassist",
+      "netstat",
+      "scheduled_tasks"
+    ]
+  }
+}

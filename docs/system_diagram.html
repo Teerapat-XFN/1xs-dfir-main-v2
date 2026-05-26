@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1XS DFIR Platform - System Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #fff;
+    color: #333;
+    padding: 40px;
+  }
+  h2.section-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1a7a8a;
+    margin-bottom: 10px;
+  }
+  .diagram-container {
+    position: relative;
+    width: 1200px;
+    height: 820px;
+    margin: 20px auto;
+  }
+  .caption {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 20px;
+  }
+
+  /* Component boxes */
+  .component {
+    position: absolute;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    padding: 10px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    z-index: 2;
+  }
+  .component-teal { background: #0097a7; }
+  .component-blue { background: #1565c0; }
+  .component-red { background: #c62828; }
+  .component-green { background: #2e7d32; }
+  .component-orange { background: #e65100; }
+  .component-purple { background: #6a1b9a; }
+  .component-dark { background: #37474f; }
+
+  /* Grouped boxes */
+  .group-box {
+    position: absolute;
+    border: 2px solid #b0bec5;
+    border-radius: 10px;
+    background: #fafafa;
+    z-index: 1;
+  }
+  .group-box .group-title {
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #37474f;
+    font-style: italic;
+  }
+  .group-box .sub-component {
+    position: absolute;
+    background: #1565c0;
+    color: #fff;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 180px;
+  }
+
+  /* Sidebar portal */
+  .portal-label {
+    position: absolute;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    background: #1565c0;
+    color: #fff;
+    padding: 14px 8px;
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 6px;
+    letter-spacing: 2px;
+    z-index: 3;
+  }
+
+  /* User icons */
+  .user-icon {
+    position: absolute;
+    text-align: center;
+    z-index: 3;
+  }
+  .user-icon svg {
+    width: 40px;
+    height: 40px;
+  }
+  .user-icon .label {
+    font-size: 11px;
+    color: #555;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  /* External service labels */
+  .ext-label {
+    position: absolute;
+    font-size: 13px;
+    color: #444;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ext-label .icon-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  /* Arrows - SVG overlay */
+  .arrows-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Cloud icon area */
+  .cloud-icon {
+    position: absolute;
+    z-index: 3;
+  }
+
+  /* Port badge */
+  .port-badge {
+    font-size: 10px;
+    color: #888;
+    font-weight: 400;
+  }
+</style>
+</head>
+<body>
+
+<h2 class="section-title">2.2.3 System Architecture - 1XS DFIR Platform</h2>
+
+<div class="diagram-container">
+
+  <!-- SVG Arrows -->
+  <svg class="arrows-layer" viewBox="0 0 1200 820">
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#78909c"/>
+      </marker>
+      <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#1565c0"/>
+      </marker>
+      <marker id="arrow-rev" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto">
+        <polygon points="10 0, 0 3.5, 10 7" fill="#78909c"/>
+      </marker>
+    </defs>
+
+    <!-- User to Frontend -->
+    <line x1="180" y1="80" x2="180" y2="130" stroke="#78909c" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- User to Velociraptor API (direct) -->
+    <line x1="520" y1="80" x2="520" y2="130" stroke="#78909c" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Frontend to Velociraptor API -->
+    <line x1="180" y1="190" x2="180" y2="270" stroke="#78909c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+    <text x="125" y="240" font-size="11" fill="#666">HTTP REST</text>
+
+    <!-- Frontend to Volatility API -->
+    <path d="M 100 190 L 100 340 L 150 340" stroke="#78909c" stroke-width="1.5" fill="none" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+    <text x="30" y="270" font-size="11" fill="#666">HTTP</text>
+
+    <!-- Velociraptor API to MCP Bridge (SSE) -->
+    <line x1="520" y1="340" x2="520" y2="400" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <text x="535" y="378" font-size="11" fill="#1565c0">SSE</text>
+
+    <!-- Velociraptor API to PostgreSQL -->
+    <path d="M 350 320 L 350 520" stroke="#78909c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <text x="358" y="430" font-size="11" fill="#666">SQL</text>
+
+    <!-- MCP Bridge to Velociraptor Server -->
+    <line x1="620" y1="500" x2="780" y2="500" stroke="#78909c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+    <text x="660" y="490" font-size="11" fill="#666">gRPC/VQL</text>
+
+    <!-- Velociraptor API direct to Velociraptor Server -->
+    <path d="M 630 300 Q 750 300 850 430 L 850 460" stroke="#78909c" stroke-width="1.5" fill="none" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+    <text x="740" y="350" font-size="11" fill="#666">gRPC (direct)</text>
+
+    <!-- Velociraptor API to AI Services -->
+    <path d="M 630 280 L 780 200" stroke="#6a1b9a" stroke-width="1.5" fill="none" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+    <text x="680" y="228" font-size="11" fill="#6a1b9a">API</text>
+
+    <!-- Velociraptor API to Threat Intel -->
+    <path d="M 630 310 L 780 310" stroke="#e65100" stroke-width="1.5" fill="none" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+    <text x="660" y="302" font-size="11" fill="#e65100">REST API</text>
+
+    <!-- Velociraptor Server to Endpoints -->
+    <line x1="900" y1="550" x2="900" y2="620" stroke="#78909c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+    <text x="910" y="590" font-size="11" fill="#666">Agent</text>
+
+    <!-- Endpoints cloud dashed box -->
+    <rect x="770" y="625" width="260" height="90" rx="8" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="8,4"/>
+  </svg>
+
+  <!-- ========== USERS ========== -->
+  <div class="user-icon" style="left: 155px; top: 20px;">
+    <svg viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="20" r="10" stroke="#546e7a" stroke-width="3" fill="none"/>
+      <path d="M12 56 C12 40 52 40 52 56" stroke="#546e7a" stroke-width="3" fill="none"/>
+      <circle cx="18" cy="20" r="6" stroke="#546e7a" stroke-width="2" fill="none" opacity="0.4"/>
+      <path d="M4 50 C4 38 32 38 32 50" stroke="#546e7a" stroke-width="2" fill="none" opacity="0.4"/>
+    </svg>
+    <div class="label">SOC Analyst</div>
+  </div>
+
+  <div class="user-icon" style="left: 495px; top: 20px;">
+    <svg viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="20" r="10" stroke="#546e7a" stroke-width="3" fill="none"/>
+      <path d="M12 56 C12 40 52 40 52 56" stroke="#546e7a" stroke-width="3" fill="none"/>
+      <circle cx="18" cy="20" r="6" stroke="#546e7a" stroke-width="2" fill="none" opacity="0.4"/>
+      <path d="M4 50 C4 38 32 38 32 50" stroke="#546e7a" stroke-width="2" fill="none" opacity="0.4"/>
+    </svg>
+    <div class="label">DFIR Investigator</div>
+  </div>
+
+  <!-- ========== FRONTEND ========== -->
+  <div class="component component-teal" style="left: 80px; top: 130px; width: 200px; height: 55px;">
+    Frontend<br><span class="port-badge">React + Nginx :8900</span>
+  </div>
+
+  <!-- ========== VELOCIRAPTOR API (Main Backend) ========== -->
+  <div class="group-box" style="left: 300px; top: 130px; width: 340px; height: 210px;">
+    <div class="group-title">1XS DFIR Backend</div>
+    <div class="sub-component" style="top: 50px; left: 20px; width: 140px;">
+      Velociraptor API<br><span class="port-badge" style="color:#bbdefb;">FastAPI :9001</span>
+    </div>
+    <div class="sub-component" style="top: 50px; left: 175px; width: 140px;">
+      Agent Module<br><span class="port-badge" style="color:#bbdefb;">AI Orchestrator</span>
+    </div>
+    <div class="sub-component" style="top: 110px; left: 20px; width: 140px;">
+      Case Manager<br><span class="port-badge" style="color:#bbdefb;">CRUD + Notes</span>
+    </div>
+    <div class="sub-component" style="top: 110px; left: 175px; width: 140px;">
+      Timeline Builder<br><span class="port-badge" style="color:#bbdefb;">Event Aggregation</span>
+    </div>
+    <div class="sub-component" style="top: 165px; left: 20px; width: 295px; background: #2e7d32;">
+      Forensic Triage &amp; Memory Collection
+    </div>
+  </div>
+
+  <!-- ========== VOLATILITY API ========== -->
+  <div class="component component-red" style="left: 80px; top: 320px; width: 200px; height: 50px;">
+    Volatility API<br><span class="port-badge" style="color:#ffcdd2;">Memory Analysis :8100</span>
+  </div>
+
+  <!-- ========== MCP BRIDGE GROUP ========== -->
+  <div class="group-box" style="left: 380px; top: 400px; width: 250px; height: 160px;">
+    <div class="group-title">MCP Bridge</div>
+
+    <div class="sub-component" style="top: 45px; left: 15px; width: 215px;">
+      Supergateway<br><span class="port-badge" style="color:#bbdefb;">stdio ↔ SSE :8800</span>
+    </div>
+    <div class="sub-component" style="top: 105px; left: 15px; width: 215px; background: #0097a7;">
+      MCP Velociraptor Bridge<br><span class="port-badge" style="color:#b2ebf2;">FastMCP + VQL Tools</span>
+    </div>
+  </div>
+
+  <!-- Portal label -->
+  <div class="portal-label" style="left: 635px; top: 415px; height: 130px;">
+    MCP Protocol
+  </div>
+
+  <!-- ========== POSTGRESQL ========== -->
+  <div class="component component-dark" style="left: 80px; top: 520px; width: 200px; height: 50px;">
+    <span>PostgreSQL<br><span class="port-badge" style="color:#b0bec5;">Cases &amp; Results :5432</span></span>
+  </div>
+
+  <!-- ========== AI / LLM SERVICES ========== -->
+  <div class="group-box" style="left: 780px; top: 130px; width: 250px; height: 120px;">
+    <div class="group-title">AI / LLM Services</div>
+    <div class="sub-component" style="top: 40px; left: 15px; width: 215px; background: #6a1b9a;">
+      OpenRouter API<br><span class="port-badge" style="color:#e1bee7;">Multi-model LLM</span>
+    </div>
+    <div class="sub-component" style="top: 80px; left: 15px; width: 215px; background: #8e24aa;">
+      Anthropic Claude API
+    </div>
+  </div>
+
+  <!-- ========== THREAT INTELLIGENCE ========== -->
+  <div class="group-box" style="left: 780px; top: 270px; width: 250px; height: 120px;">
+    <div class="group-title">Threat Intelligence</div>
+    <div class="sub-component" style="top: 40px; left: 15px; width: 215px; background: #e65100;">
+      VirusTotal API<br><span class="port-badge" style="color:#ffe0b2;">Hash Lookup</span>
+    </div>
+    <div class="sub-component" style="top: 80px; left: 15px; width: 215px; background: #bf360c;">
+      MalwareBazaar API
+    </div>
+  </div>
+
+  <!-- ========== VELOCIRAPTOR SERVER ========== -->
+  <div class="component component-teal" style="left: 780px; top: 460px; width: 250px; height: 55px;">
+    Velociraptor Server<br><span class="port-badge" style="color:#b2ebf2;">EDR Platform (External)</span>
+  </div>
+
+  <!-- ========== ENDPOINTS ========== -->
+  <div style="position: absolute; left: 790px; top: 640px; display: flex; gap: 16px; z-index: 3;">
+    <div style="text-align:center;">
+      <svg width="38" height="38" viewBox="0 0 48 48">
+        <rect x="6" y="4" width="36" height="28" rx="3" fill="none" stroke="#546e7a" stroke-width="2.5"/>
+        <rect x="18" y="32" width="12" height="6" fill="none" stroke="#546e7a" stroke-width="2"/>
+        <line x1="12" y1="38" x2="36" y2="38" stroke="#546e7a" stroke-width="2.5"/>
+      </svg>
+      <div style="font-size:10px; color:#666;">Windows</div>
+    </div>
+    <div style="text-align:center;">
+      <svg width="38" height="38" viewBox="0 0 48 48">
+        <rect x="6" y="4" width="36" height="28" rx="3" fill="none" stroke="#546e7a" stroke-width="2.5"/>
+        <rect x="18" y="32" width="12" height="6" fill="none" stroke="#546e7a" stroke-width="2"/>
+        <line x1="12" y1="38" x2="36" y2="38" stroke="#546e7a" stroke-width="2.5"/>
+      </svg>
+      <div style="font-size:10px; color:#666;">Linux</div>
+    </div>
+    <div style="text-align:center;">
+      <svg width="38" height="38" viewBox="0 0 48 48">
+        <rect x="6" y="4" width="36" height="28" rx="3" fill="none" stroke="#546e7a" stroke-width="2.5"/>
+        <rect x="18" y="32" width="12" height="6" fill="none" stroke="#546e7a" stroke-width="2"/>
+        <line x1="12" y1="38" x2="36" y2="38" stroke="#546e7a" stroke-width="2.5"/>
+      </svg>
+      <div style="font-size:10px; color:#666;">macOS</div>
+    </div>
+    <div style="text-align:center; margin-left: 10px;">
+      <svg width="38" height="38" viewBox="0 0 48 48">
+        <rect x="8" y="2" width="32" height="44" rx="4" fill="none" stroke="#546e7a" stroke-width="2.5"/>
+        <circle cx="24" cy="40" r="2" fill="#546e7a"/>
+        <line x1="16" y1="6" x2="32" y2="6" stroke="#546e7a" stroke-width="1.5"/>
+      </svg>
+      <div style="font-size:10px; color:#666;">Server</div>
+    </div>
+  </div>
+  <div style="position:absolute; left: 820px; top: 726px; font-size: 12px; color: #666; font-weight: 500; text-align: center; width: 200px;">
+    Monitored Endpoints
+  </div>
+
+  <!-- ========== OUTPUT LABELS (right side) ========== -->
+  <div class="ext-label" style="right: 20px; top: 30px;">
+    <div class="icon-circle" style="background: #e3f2fd;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#1565c0"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+    </div>
+    Analysis Report
+  </div>
+  <div class="ext-label" style="right: 20px; top: 62px;">
+    <div class="icon-circle" style="background: #fce4ec;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#c62828"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+    </div>
+    Alert &amp; Timeline
+  </div>
+  <div class="ext-label" style="right: 20px; top: 94px;">
+    <div class="icon-circle" style="background: #e8f5e9;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#2e7d32"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+    </div>
+    Case Management
+  </div>
+
+  <!-- ========== YARA RULES ========== -->
+  <div class="component component-green" style="left: 80px; top: 430px; width: 200px; height: 40px; font-size: 12px;">
+    YARA Rules Engine<br><span class="port-badge" style="color:#c8e6c9;">Malware Detection</span>
+  </div>
+
+</div>
+
+<p class="caption">Figure 1: System Architecture Overview - 1XS DFIR Platform</p>
+
+</body>
+</html>

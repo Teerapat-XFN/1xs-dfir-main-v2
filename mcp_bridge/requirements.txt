@@ -1,0 +1,4 @@
+mcp
+pyvelociraptor
+asyncio
+python-dotenv
